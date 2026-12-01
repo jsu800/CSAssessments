@@ -15,7 +15,7 @@ header h1{margin:0;font-size:1.35rem}header p{margin:2px 0 0;color:#4a5b72}
 .notice{border-left:4px solid var(--blue);background:#eef4fd;padding:10px 14px;border-radius:4px}
 .btn,.nav,#start,#dl{font:inherit;padding:10px 16px;border-radius:8px;border:1px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;min-height:44px}
 #start,#dl{background:var(--blue);color:#fff}
-.btn:hover,.nav:hover:not(:disabled){background:#eef4fd}#start:hover,#dl:hover{background:#174b96}
+.btn:disabled{background:#e6e8eb;border-color:#b5bac1;color:#7b828c;cursor:default}.btn:hover:not(:disabled),.nav:hover:not(:disabled){background:#eef4fd}#start:hover,#dl:hover{background:#174b96}
 button:disabled{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:3px solid #f0a000;outline-offset:2px}
 #exam{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}#exam>div{min-width:0}.side{display:flex;flex-direction:column;gap:14px}
@@ -183,7 +183,7 @@ function missingText(q, a) {
     const t = q.tool, r = (a && a.required) || [false, false], runs = (a && a.runs) || {};
     const res = (i) => r[i] ? '<pre class="out">' + esc(t.table[t.required[i].join(',')]) + '</pre>' : '<p class="muted">Not run yet.</p>';
     const optKeys = Object.keys(runs).filter(k => runs[k]);
-    return '<div class="tool" data-q="' + q.id + '"><h3>Required tool</h3><div class="tests">' + [0, 1].map(i => '<div class="test"><button type="button" class="btn" data-act="req" data-i="' + i + '">Run Test ' + (i + 1) + (r[i] ? ' again' : '') + '</button><div class="inputs">' + t.names.map((n, j) => esc(n) + ' = ' + t.required[i][j]).join(', ') + '</div><div id="res-' + i + '">' + res(i) + '</div></div>').join('') + '</div>' +
+    return '<div class="tool" data-q="' + q.id + '"><h3>Required tool</h3><div class="tests">' + [0, 1].map(i => '<div class="test"><button type="button" class="btn" data-act="req" data-i="' + i + '"' + (r[i] ? ' disabled' : '') + '>Run Test ' + (i + 1) + '</button><div class="inputs">' + t.names.map((n, j) => esc(n) + ' = ' + t.required[i][j]).join(', ') + '</div><div id="res-' + i + '">' + res(i) + '</div></div>').join('') + '</div>' +
       '<details class="optional"' + (S.toolOpen === q.id ? ' open' : '') + '><summary>Try other inputs (optional)</summary><div class="optin">' + t.names.map((n, j) => '<label>' + esc(n) + ' (' + t.min + ' to ' + t.max + ')<input type="number" min="' + t.min + '" max="' + t.max + '" step="1" inputmode="numeric" class="num" data-j="' + j + '" value="' + ((S.toolIn && S.toolIn[q.id] && S.toolIn[q.id][j]) || '') + '"></label>').join('') + '<button type="button" class="btn" data-act="opt">Run these inputs</button></div><p class="err" id="toolerr" role="alert"></p><div id="optres">' + optKeys.reverse().map(k => '<div class="oprow"><b>' + t.names.map((n, j) => esc(n) + ' = ' + k.split(',')[j]).join(', ') + '</b><pre class="out">' + esc(t.table[k]) + '</pre></div>').join('') + '</div></details></div>';
   }
   function questionHTML(q, i) {
@@ -230,9 +230,10 @@ function missingText(q, a) {
     else if (b.dataset.act === 'req') {
       const i = +b.dataset.i, a = S.answers[q.id] = S.answers[q.id] || { required: [false, false], runs: {} };
       const was = a.required[0] && a.required[1];
-      a.required[i] = true; saveS();
+      if (a.required[i]) return;
+      a.required[i] = true; b.disabled = true; saveS();
       if (!was && a.required[0] && a.required[1]) render(false);
-      else { const t = q.tool; $('res-' + i).innerHTML = '<pre class="out">' + esc(t.table[t.required[i].join(',')]) + '</pre>'; b.textContent = 'Run Test ' + (i + 1) + ' again'; renderMenu(); refreshNeed(); }
+      else { const t = q.tool; $('res-' + i).innerHTML = '<pre class="out">' + esc(t.table[t.required[i].join(',')]) + '</pre>'; renderMenu(); refreshNeed(); }
     } else if (b.dataset.act === 'opt') {
       const t = q.tool, vals = [...document.querySelectorAll('.num')].map(x => x.value.trim()), err = $('toolerr');
       S.toolIn = S.toolIn || {}; S.toolIn[q.id] = vals; S.toolOpen = q.id;
