@@ -1,0 +1,410 @@
+<p><strong>Materials:</strong> this sheet, the <a href="https://jsu800.github.io/DSA_Data/nlogn-sorts-kit-visualizer.html" target="_blank">n log n Sorts Visualizer<span class="screenreader-only"> (opens in a new tab)</span></a> (used in Exercise 6 and for checking your work) and <a href="https://jsu800.github.io/DSA_Data/NLogNSorts.java" target="_blank">NLogNSorts.java<span class="screenreader-only"> (opens in a new tab)</span></a>, which has the same three sorts as code. Work Exercises 1 to 5 on paper first.</p>
+<p><strong>Audience:</strong> you already know what Θ(n²) sorting costs (Part 1, the quadratic sorts lab) and want to see why merge sort, quicksort and heap sort scale better.</p>
+<p><strong>Conventions:</strong> sort into <strong>ascending</strong> order. Indexes start at 0. Merge sort's <code>merge</code> step takes the left value on ties (<code>tmp[i] &lt;= tmp[j]</code>); quicksort's pivot is always the last element of the current range and uses strict <code>&lt;</code>.</p>
+<h2>The tools</h2>
+<table style="border-collapse: collapse; width: 100%; margin: 8px 0 16px;"><caption style="text-align: left; padding: 0 0 6px;">The two tools</caption>
+<thead>
+<tr>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Tool</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">What it is</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row"><a href="https://jsu800.github.io/DSA_Data/nlogn-sorts-kit-visualizer.html" target="_blank">n log n Sorts Visualizer<span class="screenreader-only"> (opens in a new tab)</span></a></th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">A web page that runs merge sort, quicksort and heap sort one step at a time, with the Java line being executed, live counters and a totals table that compares all three sorts on the same array.</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">Open the link (no install). Choose <strong>Merge</strong>, <strong>Quick</strong> or <strong>Heap</strong>, then use <strong>Next</strong> and <strong>Back</strong> or the arrow keys, or <strong>Play</strong>. Use the <strong>Example</strong>, <strong>Already sorted</strong>, <strong>Reversed</strong>, <strong>Nearly sorted</strong> and <strong>Many duplicates</strong> buttons to load an array; <strong>Size</strong> sets how many values (3 to 12).</td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row"><a href="https://jsu800.github.io/DSA_Data/NLogNSorts.java" target="_blank">NLogNSorts.java<span class="screenreader-only"> (opens in a new tab)</span></a></th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">The same three sorts as a Java program that prints one line per event (split, merge, compare, write, partition, swap, sift).</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">Compile once with <code>javac NLogNSorts.java</code>, then run <code>java NLogNSorts merge 5 2 4 6 1 3</code> (or <code>quick</code>, <code>heap</code>, followed by any integers). This is the way to try your own array. The last line, <code>DONE [...] cmp=C moves=M</code>, gives the sorted array, the comparisons and the moves.</td>
+</tr>
+</tbody>
+</table>
+<p>The two tools agree: the visualizer's counters equal <code>cmp</code> and <code>moves</code> in the Java output.</p>
+<h2>The scenario</h2>
+<p>The same six build jobs from Part 1, in submission order, run time in minutes:</p>
+<table style="border-collapse: collapse; width: 100%; margin: 8px 0 16px;"><caption style="text-align: left; padding: 0 0 6px;">Job run times in submitted order</caption>
+<thead>
+<tr>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Position (index)</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">0</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">1</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">2</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">3</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">4</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">Minutes</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">5</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">2</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">4</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">6</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">1</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">3</td>
+</tr>
+</tbody>
+</table>
+<p>Throughout, <strong>n = 6</strong>. Count <strong>comparisons</strong> (one comparison = one test of two values) and <strong>moves</strong> (writes to the array in merge sort, swaps in quicksort and heap sort).</p>
+<h2>Quick reference</h2>
+<table style="border-collapse: collapse; width: 100%; margin: 8px 0 16px;"><caption style="text-align: left; padding: 0 0 6px;">Quick reference: the three sorts compared</caption>
+<thead>
+<tr>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Property</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Merge sort</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Quicksort</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Heap sort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">Idea</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">Split in half, sort each half, merge the two sorted halves.</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">Pick a pivot (last element here), partition smaller left / bigger right, sort both sides.</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">Build a max-heap, then repeatedly move the root (the max) to the end and re-heapify.</td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">Comparisons, worst case</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">about n·log₂n, every case</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">n(n-1)/2, on sorted or reversed input with this pivot rule</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">about 2n·log₂n, every case</td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">Comparisons, best / average case</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">same as worst, always Θ(n log n)</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">about n·log₂n on average (random pivot position)</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">same as worst, always Θ(n log n)</td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">Extra space</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">O(n) (the temp array in <code>merge</code>)</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">O(log n) average recursion depth; O(n) worst case</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">O(1), sorts in place</td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">Stable (equal values keep their order)</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">yes (<code>&lt;=</code> takes the left copy)</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">no</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">no</td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">Worst-case running time</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">Θ(n log n)</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">Θ(n²)</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">Θ(n log n)</td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">Typical / average running time</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">Θ(n log n)</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">Θ(n log n)</td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;">Θ(n log n)</td>
+</tr>
+</tbody>
+</table>
+<p>Notation reminder: Θ(f(n)) means a running time bounded above and below by f(n) up to a constant, for the case being described. "Worst-case running time Θ(n²)" names the case (worst) and the bound (Θ(n²)) separately. Θ by itself never means "worst case".</p>
+<h2>Exercise 1: Merge sort trace</h2>
+<pre style="background: #f6f7f9; border-radius: 6px; padding: 10px 12px; overflow: auto; border: 1px solid #ddddee;"><code>void mergeSort(int[] a, int lo, int hi) {   // sorts a[lo..hi)
+    if (hi - lo &lt; 2) return;
+    int mid = (lo + hi) / 2;
+    mergeSort(a, lo, mid);  mergeSort(a, mid, hi);
+    merge(a, lo, mid, hi);
+}</code></pre>
+<p>Run merge sort on <code>5 2 4 6 1 3</code> (indexes 0..5).</p>
+<ol type="1">
+<li>
+<p>List every <code>SPLIT lo mid hi</code> call, in the order it happens (there are 5):</p>
+<hr></li>
+<li>
+<p>List every <code>MERGE lo mid hi</code> call, in the order it happens, and write the merged sub-array each time:</p>
+<table style="border-collapse: collapse; width: 100%; margin: 8px 0 16px;"><caption style="text-align: left; padding: 0 0 6px;">Exercise 1: merge calls in the order they happen</caption>
+<thead>
+<tr>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">#</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Merge call (lo mid hi)</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Result (merged sub-array)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">1</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">2</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">3</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">4</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">5</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Total comparisons: <span aria-hidden="true">______</span><span class="screenreader-only">(blank)</span> Total writes: <span aria-hidden="true">______</span><span class="screenreader-only">(blank)</span> <strong>Check it:</strong> run <code>java NLogNSorts merge 5 2 4 6 1 3</code> and compare its <code>DONE</code> line with your totals, or step through <strong>Merge</strong> on the <strong>Example</strong> array in the visualizer.</p>
+</li>
+<li>
+<p>Two of the five merge calls need only a single comparison. Which two, and what do their ranges have in common?</p>
+<hr></li>
+</ol>
+<h2>Exercise 2: Quicksort partition trace</h2>
+<pre style="background: #f6f7f9; border-radius: 6px; padding: 10px 12px; overflow: auto; border: 1px solid #ddddee;"><code>int partition(int[] a, int lo, int hi) {   // pivot = a[hi]
+    int pivot = a[hi];  int i = lo;
+    for (int j = lo; j &lt; hi; j++)
+        if (a[j] &lt; pivot) { swap(a, i, j); i++; }
+    swap(a, i, hi);  return i;
+}</code></pre>
+<p>Run quicksort on <code>5 2 4 6 1 3</code>. There are 4 calls to <code>partition</code>.</p>
+<table style="border-collapse: collapse; width: 100%; margin: 8px 0 16px;"><caption style="text-align: left; padding: 0 0 6px;">Exercise 2: quicksort, one row per partition call</caption>
+<thead>
+<tr>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Partition call (range)</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Pivot value</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Final pivot index</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Array after this call</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">[0..5]</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row"></th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row"></th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row"></th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>
+<p>Total comparisons: <span aria-hidden="true">______</span><span class="screenreader-only">(blank)</span> Total swaps: <span aria-hidden="true">______</span><span class="screenreader-only">(blank)</span> <strong>Check it:</strong> run <code>java NLogNSorts quick 5 2 4 6 1 3</code>, or step through <strong>Quick</strong> on the <strong>Example</strong> array in the visualizer. Each <code>PART lo hi</code> line starts a partition call and <code>PLACE i</code> gives its final pivot index.</p>
+</li>
+<li>
+<p>In the last partition call, no swap happens at all except possibly the final pivot placement. Which call is it, and why does the pivot not move?</p>
+<hr></li>
+<li>
+<p>After the first partition call, which values are guaranteed to stay on the left of index 2 for the rest of the sort? Why doesn't quicksort ever compare them against values on the right again?</p>
+<hr></li>
+</ol>
+<h2>Exercise 3: Heap sort trace</h2>
+<pre style="background: #f6f7f9; border-radius: 6px; padding: 10px 12px; overflow: auto; border: 1px solid #ddddee;"><code>void heapSort(int[] a) {
+    int n = a.length;
+    for (int i = n / 2 - 1; i &gt;= 0; i--) siftDown(a, i, n);   // build
+    for (int end = n - 1; end &gt; 0; end--) {                   // extract
+        swap(a, 0, end);  siftDown(a, 0, end);
+    }
+}</code></pre>
+<p>Run heap sort on <code>5 2 4 6 1 3</code>.</p>
+<ol type="1">
+<li>
+<p><strong>Build phase.</strong> List the indexes passed to <code>siftDown</code> while building the heap, in order: <span aria-hidden="true">______________________________</span><span class="screenreader-only">(blank)</span></p>
+</li>
+<li>
+<p>Write the array once the heap is fully built: <span aria-hidden="true">______________________________</span><span class="screenreader-only">(blank)</span></p>
+</li>
+<li>
+<p><strong>Extract phase.</strong> Fill in the table (5 rounds; a heap of size 1 needs no more work):</p>
+<table style="border-collapse: collapse; width: 100%; margin: 8px 0 16px;"><caption style="text-align: left; padding: 0 0 6px;">Exercise 3: heap sort, extract rounds</caption>
+<thead>
+<tr>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Round</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Value moved to the end</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Array after this round</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">1</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">2</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">3</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">4</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">5</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Total comparisons: <span aria-hidden="true">______</span><span class="screenreader-only">(blank)</span> Total swaps: <span aria-hidden="true">______</span><span class="screenreader-only">(blank)</span> <strong>Check it:</strong> run <code>java NLogNSorts heap 5 2 4 6 1 3</code>, or step through <strong>Heap</strong> on the <strong>Example</strong> array in the visualizer. <code>SIFT i size</code> lines show each sift-down and <code>BUILT</code> marks the end of the build phase.</p>
+</li>
+</ol>
+<h2>Exercise 4: Best case and worst case</h2>
+<p>First predict, then check in Exercise 6 with the visualizer (or with <code>java NLogNSorts quick 1 2 3 4 5 6</code> and so on). Use n = 6.</p>
+<table style="border-collapse: collapse; width: 100%; margin: 8px 0 16px;"><caption style="text-align: left; padding: 0 0 6px;">Exercise 4: predicted counts</caption>
+<thead>
+<tr>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Input</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Merge predicted (comparisons / writes-or-swaps)</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Quick predicted</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Heap predicted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">Already sorted <code>1 2 3 4 5 6</code></th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">Reversed <code>6 5 4 3 2 1</code></th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+</tbody>
+</table>
+<p>Then fill in the <strong>Measured</strong> values after checking in the visualizer (Exercise 6, question 1).</p>
+<table style="border-collapse: collapse; width: 100%; margin: 8px 0 16px;"><caption style="text-align: left; padding: 0 0 6px;">Exercise 4: measured counts</caption>
+<thead>
+<tr>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Input</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Merge measured</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Quick measured</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Heap measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">Already sorted</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">Reversed</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>One algorithm makes exactly the same number of comparisons on both inputs. Which one, and what does that number tell you about it? <span aria-hidden="true">______________________________</span><span class="screenreader-only">(blank)</span></li>
+<li>For n = 10, reversed input, quicksort (last-element pivot) makes how many comparisons? Write the formula, not just the number. <span aria-hidden="true">______________________________</span><span class="screenreader-only">(blank)</span> Check it with <code>java NLogNSorts quick 10 9 8 7 6 5 4 3 2 1</code>.</li>
+</ol>
+<h2>Exercise 5: Pick the algorithm</h2>
+<p>For each situation, write merge, quick, heap, or none of them, with a one-line reason.</p>
+<table style="border-collapse: collapse; width: 100%; margin: 8px 0 16px;"><caption style="text-align: left; padding: 0 0 6px;">Exercise 5: situations</caption>
+<thead>
+<tr>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Situation</th>
+<th style="padding: 6px 10px; background: #f0f2f8; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="col">Choice and reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">a. Sorting 10 million log records already mostly ordered by timestamp, equal timestamps must stay in arrival order.</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">b. Sorting in an embedded device with almost no spare memory beyond the array itself.</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">c. A general-purpose library sort that must never blow up to Θ(n²), even on adversarial input.</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">d. Typical case, random data, in memory, and you want the lowest average constant-factor cost.</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">e. You need the k largest values out of a huge stream without ever holding more than k values. (Which of the three's core idea is this closest to?)</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+<tr>
+<th style="padding: 6px 10px; background: #fafbfd; text-align: left; vertical-align: top; border: 1px solid #ccccdd;" scope="row">f. Real-world library sorts like Java's <code>Arrays.sort</code> for objects, or Python's <code>sorted</code>, don't use plain quicksort, merge sort, or heap sort. Name one hybrid and what it borrows.</th>
+<td style="padding: 6px 10px; text-align: left; vertical-align: top; height: 24px; border: 1px solid #ccccdd;"></td>
+</tr>
+</tbody>
+</table>
+<h2>Exercise 6: Find the bug, then check your work</h2>
+<h3>Part A: Find the bug</h3>
+<p>A teammate wrote this <code>siftDown</code>.</p>
+<pre style="background: #f6f7f9; border-radius: 6px; padding: 10px 12px; overflow: auto; border: 1px solid #ddddee;"><code>void siftDown(int[] a, int i, int size) {
+    while (true) {
+        int l = 2 * i + 1, r = 2 * i + 1, largest = i;
+        if (l &lt; size &amp;&amp; a[l] &gt; a[largest]) largest = l;
+        if (r &lt; size &amp;&amp; a[r] &gt; a[largest]) largest = r;
+        if (largest == i) return;
+        swap(a, i, largest);  i = largest;
+    }
+}</code></pre>
+<ol type="1">
+<li>What does heap sort produce for <code>5 2 4 6 1 3</code> with this bug? <span aria-hidden="true">______________________________</span><span class="screenreader-only">(blank)</span></li>
+<li>What exactly is wrong, in words? Which node does the heap never correctly compare?</li>
+<li>What one-character fix, and where?</li>
+<li><strong>Reproduce it in Java.</strong> Save a copy of <code>NLogNSorts.java</code>. In <code>siftDown</code>, change <code>r = 2 * i + 2</code> to <code>r = 2 * i + 1</code>, recompile, and run <code>java NLogNSorts heap 5 2 4 6 1 3</code>. Does the <code>DONE</code> line match your answer to question 1? Undo the change afterward. (The visualizer always runs the correct code, so it cannot show this bug.)</li>
+</ol>
+<h3>Part B: Visualizer</h3>
+<p>Open the <a href="https://jsu800.github.io/DSA_Data/nlogn-sorts-kit-visualizer.html" target="_blank">n log n Sorts Visualizer<span class="screenreader-only"> (opens in a new tab)</span></a>.</p>
+<ol type="1">
+<li>
+<p>Click <strong>Example</strong>, then <strong>Already sorted</strong> and <strong>Reversed</strong>. Read the <strong>Totals for this array</strong> table and complete the <strong>Measured</strong> table of Exercise 4. Did your predictions match?</p>
+</li>
+<li>
+<p>Click <strong>Example</strong>, choose <strong>Quick</strong>, and step through it (there are 23 steps total). At which step number does the array first become fully in its final place (every bar green/purple)? <span aria-hidden="true">______</span><span class="screenreader-only">(blank)</span></p>
+</li>
+<li>
+<p>Set <strong>Size</strong> to 12, click <strong>Reversed</strong> a few times. Compare quicksort's comparisons to n(n-1)/2 shown in the table. How close are they?</p>
+<hr></li>
+<li>
+<p>Click <strong>Nearly sorted</strong> about ten times at Size 10 and watch the totals table. Which algorithm's comparison count jumps around the most from click to click, and which stays within a narrow band?</p>
+<hr></li>
+<li>
+<p><strong>Stability on paper.</strong> Label equal values so you can tell them apart. In merge sort, when the two front values are equal, which side is taken first? Then run quicksort (last-element pivot) by hand on <code>2a 1 2b</code>. In what order do <code>2a</code> and <code>2b</code> end up? What does that say about stability? (The visualizer cannot show this: equal bars look identical.)</p>
+<hr></li>
+</ol>
+<p style="margin-top: 24px; text-align: center; color: #5b6170; font-size: 13px;">© 2026 Joseph Su. All rights reserved. For enrolled students only.</p>
