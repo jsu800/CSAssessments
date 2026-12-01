@@ -1,0 +1,137 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mock answers</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;color:#17283e}section{border:1px solid #cdd8e6;border-radius:10px;padding:16px;margin:16px 0}pre{max-height:312px;overflow:auto;background:#0f1b2d;color:#e8eef7;padding:10px;border-radius:8px;overflow:auto;font:13px/1.45 ui-monospace,Menlo,monospace}.ok{background:#e5f4ea;border:1px solid #1e7a3c;border-radius:6px;padding:6px 10px;margin:6px 0}.no{padding:6px 10px;margin:6px 0;color:#4a5b72}.ok pre,.no pre{background:none;color:inherit;padding:0;margin:2px 0}</style></head><body><h1>Mock answers</h1><p>Answers for the practice page. Nothing here is scored. Every answer was checked by compiling and running the code.</p>
+<section><h2>Question 1 (2 points)</h2><p><b>Purpose:</b> Practise single-choice questions: read a short program, work out its exact output, and pick one answer.</p><p><b>Tests:</b> Variables and int arithmetic; operator precedence (multiplication before addition).</p><p><b>Problem:</b> Choose the exact output of the program.</p>
+<pre>1  int main() {
+2      int apples = 7;
+3      int pears = 3;
+4      int bag = apples + pears * 2;
+5      cout &lt;&lt; bag &lt;&lt; endl;
+6  }</pre>
+<div class="no"><b>A.</b><pre>10</pre></div>
+<div class="no"><b>B.</b><pre>1</pre></div>
+<div class="ok"><b>C. (correct)</b><pre>13</pre></div>
+<div class="no"><b>D.</b><pre>21</pre></div>
+<div class="no"><b>E.</b><pre>11</pre></div>
+<div class="no"><b>F.</b><pre>15</pre></div>
+<div class="no"><b>G.</b><pre>2</pre></div>
+<div class="no"><b>H.</b><pre>-4</pre></div>
+<p><b>Explanation:</b> The program computes bag = apples + pears * 2. C++ multiplies before it adds, so pears * 2 is 6 and then 7 + 6 gives 13. The choices that give 20 or 14 come from adding first, and the other values come from using a different operator. Only one choice matches what the program prints.</p></section>
+<section><h2>Question 2 (2 points)</h2><p><b>Purpose:</b> Practise typed-answer questions: trace the code line by line and type exactly what is printed, one box per printed line.</p><p><b>Tests:</b> Variables, assignment and re-assignment, arithmetic, and how each cout line prints a value.</p><p><b>Problem:</b> Type the two lines the program prints.</p>
+<pre>1  int main() {
+2      int coins = 5;
+3      int total = coins * 3;
+4      cout &lt;&lt; total &lt;&lt; endl;
+5      total = total - 4;
+6      cout &lt;&lt; total + coins &lt;&lt; endl;
+7  }</pre>
+<p><b>Answer:</b></p><div class="ok">Output line 1: <b>15</b></div><div class="ok">Output line 2: <b>16</b></div>
+<p><b>Explanation:</b> coins is 5, so total becomes 5 * 3 = 15 and the first cout prints 15. Then total is changed to 15 - 4 = 11. The second cout prints total + coins, which is 11 + 5 = 16. The second line is a common slip, because the value of total changed between the two prints.</p></section>
+<section><h2>Question 3 (3 points)</h2><p><b>Purpose:</b> Practise modification questions: each choice replaces one line of the original code on its own, and more than one choice can be correct, so every choice must be judged separately.</p><p><b>Tests:</b> for loops and boundary values: where a loop starts, where it stops, and whether the last value is included.</p><p><b>Problem:</b> The program should add the numbers 1, 2, 3 and 4, but its output is wrong. Each choice below replaces code line 3, one choice at a time. The corrected program should print: 10.</p>
+<pre>1  int main() {
+2      int total = 0;
+3      for (int i = 1; i &lt; 4; i++) {
+4          total += i;
+5      }
+6      cout &lt;&lt; total &lt;&lt; endl;
+7  }</pre>
+<div class="no"><b>A.</b><pre>for (int i = 1; i &lt;= 3; i++) {</pre></div>
+<div class="no"><b>B.</b><pre>for (int i = 1; i &lt;= 5; i++) {</pre></div>
+<div class="ok"><b>C. (correct)</b><pre>for (int i = 1; i &lt;= 4; i++) {</pre></div>
+<div class="ok"><b>D. (correct)</b><pre>for (int i = 0; i &lt;= 4; i++) {</pre></div>
+<div class="no"><b>E.</b><pre>for (int i = 1; i &lt;= 4; i += 2) {</pre></div>
+<div class="no"><b>F.</b><pre>for (int i = 2; i &lt;= 4; i++) {</pre></div>
+<div class="no"><b>G.</b><pre>for (int i = 0; i &lt; 4; i++) {</pre></div>
+<div class="no"><b>H.</b><pre>for (int i = 1; i &lt; 4; i++) {</pre></div>
+<p><b>Explanation:</b> The goal is 1 + 2 + 3 + 4 = 10. The original loop uses i &lt; 4, so it stops before 4 and prints 6. Starting at 1 and using i &lt;= 4 includes 4 and gives 10. Starting at 0 with i &lt;= 4 also gives 10, because adding 0 changes nothing. Choices that stop at 3, skip values, or add an extra number do not print 10.</p></section>
+<section><h2>Question 4 (6 points)</h2><p><b>Purpose:</b> Practise investigation questions with two parts: first decide what the code does, then choose the repair. The question counts as answered only when both parts are filled in.</p><p><b>Tests:</b> Function parameters: pass by reference versus pass by value, and what a function may change in the caller. Also how to read a compile error choice (const, pointers, rvalue references).</p><p><b>Problem:</b> The function addBonus should return the coins with a bonus coin added, and the vector coins in main must stay unchanged. Read the program and answer both parts: first say whether coins changes when the program runs, then choose the replacement for code line 1 that fixes the function without changing any other line. If there is nothing wrong with the code, select the choice &quot;No repair needed&quot;.</p>
+<pre>1  vector&lt;int&gt; addBonus(vector&lt;int&gt;&amp; coins) {
+2      coins.push_back(5);
+3      return coins;
+4  }
+5  int main() {
+6      vector&lt;int&gt; coins = {1, 2};
+7      vector&lt;int&gt; more = addBonus(coins);
+8      cout &lt;&lt; coins.size() &lt;&lt; &quot; &quot; &lt;&lt; more.size() &lt;&lt; endl;
+9  }</pre>
+<p>Does the vector coins in main change when the program runs? <b>Yes</b></p>
+<div class="no"><b>A.</b><pre>vector&lt;int&gt; addBonus(vector&lt;int&gt;&amp;&amp; coins) {</pre></div>
+<div class="no"><b>B.</b><pre>// No repair needed: keep line 1 as it is</pre></div>
+<div class="no"><b>C.</b><pre>vector&lt;int&gt; addBonus(vector&lt;int&gt;* coins) {</pre></div>
+<div class="ok"><b>D. (correct)</b><pre>vector&lt;int&gt; addBonus(vector&lt;int&gt; coins) {</pre></div>
+<div class="no"><b>E.</b><pre>vector&lt;int&gt; addBonus(vector&lt;int&gt; coins, int n) {</pre></div>
+<div class="no"><b>F.</b><pre>vector&lt;int&gt; addBonus(const vector&lt;int&gt;&amp; coins) {</pre></div>
+<div class="no"><b>G.</b><pre>vector&lt;int&gt; addBonus(vector&lt;int&gt;&amp; coins) {</pre></div>
+<div class="no"><b>H.</b><pre>vector&lt;int&gt; addBonus(int coins) {</pre></div>
+<p><b>Explanation:</b> The parameter is vector&lt;int&gt;&amp; coins, a reference, so push_back changes the vector in main and the program prints 3 3 instead of the wanted 2 3. Taking the vector by value, vector&lt;int&gt; coins, gives the function its own copy, so main keeps 2 coins and the returned vector has 3. The other signatures either fail to compile with the rest of the code (const reference, pointer, rvalue reference, extra parameter, plain int) or still change coins in main, so none of them prints 2 3. Keeping the line as it is would be wrong, so &quot;No repair needed&quot; is not the answer here. If the code had been correct, that choice would be the right one.</p></section>
+<section><h2>Question 5 (3 points)</h2><p><b>Purpose:</b> Practise required-tool questions: run both tests, compare what the hidden code prints, then choose the matching class. The choices unlock only after both tests are run.</p><p><b>Tests:</b> Classes and objects: a constructor that stores a value, and a member function that uses that value and an argument.</p><p><b>Problem:</b> The code below uses a class whose definition is hidden. Run Test 1 and Test 2 to see what the code prints for the values of a and b. Then choose the class definition that gives the same output in both tests.</p>
+<pre>1  // The class definition is hidden.
+2  int main() {
+3      int a, b;
+4      cin &gt;&gt; a &gt;&gt; b;
+5      Basket x(a);
+6      cout &lt;&lt; x.add(b) &lt;&lt; endl;
+7  }</pre>
+<div class="no"><b>A.</b><pre>class Basket {
+    int n;
+public:
+    Basket(int v) : n(v) { }
+    int add(int b) const { return n - b; }
+};</pre></div>
+<div class="no"><b>B.</b><pre>class Basket {
+    int n;
+public:
+    Basket(int v) : n(v) { }
+    int add(int b) const { return n + b + 1; }
+};</pre></div>
+<div class="ok"><b>C. (correct)</b><pre>class Basket {
+    int n;
+public:
+    Basket(int v) : n(v) { }
+    int add(int b) const { return n * n + b; }
+};</pre></div>
+<div class="no"><b>D.</b><pre>class Basket {
+    int n;
+public:
+    Basket(int v) : n(v) { }
+    int add(int b) const { return n + 2 * b; }
+};</pre></div>
+<div class="no"><b>E.</b><pre>class Basket {
+    int n;
+public:
+    Basket(int v) : n(v) { }
+    int add(int b) const { return 2 * n + b; }
+};</pre></div>
+<div class="no"><b>F.</b><pre>class Basket {
+    int n;
+public:
+    Basket(int v) : n(v) { }
+    int add(int b) const { return n + b; }
+};</pre></div>
+<div class="no"><b>G.</b><pre>class Basket {
+    int n;
+public:
+    Basket(int v) : n(v) { }
+    int add(int b) const { return n * b + 1; }
+};</pre></div>
+<div class="no"><b>H.</b><pre>class Basket {
+    int n;
+public:
+    Basket(int v) : n(v) { }
+    int add(int b) const { return n * b; }
+};</pre></div>
+<p><b>Explanation:</b> The hidden class stores the constructor value in n and its add function returns an expression of n and b. The two required tests are chosen so that only one class gives the same two outputs. The matching class returns n * n + b. A class that matches on one test but not the other is a wrong choice, which is why both tests are required. The optional box lets you try more inputs, but the two required tests are enough to decide.</p></section>
+<section><h2>Question 6 (2 points)</h2><p><b>Purpose:</b> Practise code-from-output questions: you are given the output, and you choose the code that produces it.</p><p><b>Tests:</b> for loops: starting value, stop condition, and what is printed on each pass.</p><p><b>Problem:</b> The program should print a row of numbers. Each choice below replaces code line 3, one choice at a time. The program must print exactly: 1 2 3.</p>
+<pre>1  int main() {
+2      int fish = 3;
+3      // line 3: replaced by one of the choices
+4      cout &lt;&lt; endl;
+5  }</pre>
+<div class="no"><b>A.</b><pre>for (int i = fish; i &gt;= 1; i--) cout &lt;&lt; i &lt;&lt; &quot; &quot;;</pre></div>
+<div class="ok"><b>B. (correct)</b><pre>for (int i = 1; i &lt;= fish; i++) cout &lt;&lt; i &lt;&lt; &quot; &quot;;</pre></div>
+<div class="no"><b>C.</b><pre>for (int i = 1; i &lt;= fish; i += 2) cout &lt;&lt; i &lt;&lt; &quot; &quot;;</pre></div>
+<div class="no"><b>D.</b><pre>for (int i = 1; i &lt; fish; i++) cout &lt;&lt; i &lt;&lt; &quot; &quot;;</pre></div>
+<div class="no"><b>E.</b><pre>for (int i = 0; i &lt;= fish; i++) cout &lt;&lt; i &lt;&lt; &quot; &quot;;</pre></div>
+<div class="no"><b>F.</b><pre>cout &lt;&lt; fish &lt;&lt; &quot; &quot;;</pre></div>
+<div class="no"><b>G.</b><pre>for (int i = 1; i &lt;= fish; i++) cout &lt;&lt; i * 2 &lt;&lt; &quot; &quot;;</pre></div>
+<div class="no"><b>H.</b><pre>for (int i = fish; i &gt; 1; i--) cout &lt;&lt; i &lt;&lt; &quot; &quot;;</pre></div>
+<p><b>Explanation:</b> The output must be 1 2 3 with fish = 3. The loop must start at 1, include 3, and print i itself. Starting at 0 would print 0 first, stopping at i &lt; fish would miss 3, printing i * 2 would print 2 4 6, and counting down would print 3 2 1. Only the loop from 1 to fish with cout &lt;&lt; i gives exactly 1 2 3.</p></section>
+</body></html>

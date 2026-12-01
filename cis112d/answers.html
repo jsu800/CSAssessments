@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock answers</title>
+<style>body{font:17px/1.55 system-ui,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;color:#17283e}h1{margin-bottom:4px}section{border:1px solid #d5dbe3;border-radius:10px;padding:8px 18px 12px;margin:18px 0}h2{font-size:1.15rem}small{font-weight:400;color:#5b6675}pre{margin:0;white-space:pre-wrap}.code{background:#f4f6f9;border-radius:8px;padding:10px 12px;overflow:auto;font:14px/1.5 ui-monospace,Menlo,monospace}.n{color:#8a93a0;user-select:none}.opts li{margin:6px 0;padding:4px 8px;border-radius:6px}.opts pre{font:14px ui-monospace,Menlo,monospace}.right{background:#e3f5e6;border:1px solid #6dbb7a}code{background:#f4f6f9;padding:1px 5px;border-radius:4px}.note{color:#5b6675}.meta{background:#eef4fd;border-radius:8px;padding:8px 12px}h3{font-size:1rem;margin:14px 0 4px}</style></head><body>
+<h1>Mock answers</h1>
+<p class="note">One practice paper: 6 questions, 14 points. Nothing is scored. The correct choices are highlighted in green.</p>
+<section><h2>Question 1 <small>(2 points)</small></h2>
+<p class="meta"><b>Topic:</b> Stack (last in, first out)<br><b>Purpose:</b> Checks that you know which item a stack gives back first. This idea is the base of many later topics, such as undo, recursion and depth-first search.</p>
+<p>A stack removes the newest item first. Choose the output.</p>
+<pre class="code"><span class="n"> 1</span> import java.util.*;
+<span class="n"> 2</span> 
+<span class="n"> 3</span> public class Main {
+<span class="n"> 4</span> 
+<span class="n"> 5</span> 
+<span class="n"> 6</span>     public static void main(String[] args) {
+<span class="n"> 7</span>         Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+<span class="n"> 8</span>         stack.push(1);
+<span class="n"> 9</span>         stack.push(2);
+<span class="n">10</span>         stack.push(3);
+<span class="n">11</span>         stack.pop();
+<span class="n">12</span>         System.out.println(stack.peek());
+<span class="n">13</span>     }
+<span class="n">14</span> }</pre>
+<ol type="A" class="opts"><li class=""><pre>3</pre></li><li class=""><pre>-8</pre></li><li class=""><pre>1</pre></li><li class=""><pre>0</pre></li><li class=""><pre>4</pre></li><li class=""><pre>12</pre></li><li class="right"><pre>2</pre></li><li class=""><pre>5</pre></li></ol>
+<p class="ans"><b>Correct:</b> G</p>
+<h3>Explanation</h3><p>A stack works like a pile of plates: the last plate you put on top is the first plate you take off.</p><p>The program pushes 1, then 2, then 3. The top of the stack is now 3. The call pop() removes the top item, 3. The stack now holds 2 and 1, with 2 on top.</p><p>peek() only looks at the top item and does not remove it, so the program prints 2.</p></section>
+<section><h2>Question 2 <small>(2 points)</small></h2>
+<p class="meta"><b>Topic:</b> Queue (first in, first out)<br><b>Purpose:</b> Checks that you know the order of a queue, and that you can follow a short program and type the exact output. A queue is the base of breadth-first search.</p>
+<p>A queue removes the oldest item first. Type the two lines the program prints.</p>
+<pre class="code"><span class="n"> 1</span> import java.util.*;
+<span class="n"> 2</span> 
+<span class="n"> 3</span> public class Main {
+<span class="n"> 4</span> 
+<span class="n"> 5</span> 
+<span class="n"> 6</span>     public static void main(String[] args) {
+<span class="n"> 7</span>         Queue&lt;Integer&gt; queue = new ArrayDeque&lt;&gt;();
+<span class="n"> 8</span>         queue.add(4);
+<span class="n"> 9</span>         queue.add(7);
+<span class="n">10</span>         queue.add(9);
+<span class="n">11</span>         queue.poll();
+<span class="n">12</span>         System.out.println(queue.peek());
+<span class="n">13</span>         System.out.println(queue.size());
+<span class="n">14</span>     }
+<span class="n">15</span> }</pre>
+<p class="ans"><b>Answer:</b></p><ol><li>Output line 1: <code>7</code></li><li>Output line 2: <code>2</code></li></ol>
+<h3>Explanation</h3><p>A queue works like a line of people: the first person to join is the first person served.</p><p>The program adds 4, 7 and 9 in that order. The call poll() removes the oldest item, 4. The queue now holds 7 and 9.</p><p>Line 1 prints peek(), the front item, which is 7. Line 2 prints size(), the number of items left, which is 2.</p></section>
+<section><h2>Question 3 <small>(3 points)</small></h2>
+<p class="meta"><b>Topic:</b> Loops and finding the maximum of an array (a basic linear scan)<br><b>Purpose:</b> Checks that you can read a loop and fix the one comparison that is wrong. Finding a largest or smallest value in one pass is a common building block in DSA.</p>
+<p>The program should print the largest number in the array. The output is wrong. Each choice below replaces code line 10, one choice at a time, and keeps that line&#x27;s indentation. The corrected program should print: 9.</p>
+<pre class="code"><span class="n"> 1</span> import java.util.*;
+<span class="n"> 2</span> 
+<span class="n"> 3</span> public class Main {
+<span class="n"> 4</span> 
+<span class="n"> 5</span> 
+<span class="n"> 6</span>     public static void main(String[] args) {
+<span class="n"> 7</span>         int[] nums = {4, 9, 2, 7};
+<span class="n"> 8</span>         int best = nums[0];
+<span class="n"> 9</span>         for (int x : nums) {
+<span class="n">10</span>             if (x &lt; best) best = x;
+<span class="n">11</span>         }
+<span class="n">12</span>         System.out.println(best);
+<span class="n">13</span>     }
+<span class="n">14</span> }</pre>
+<ol type="A" class="opts"><li class=""><pre>if (x == best) best = x;</pre></li><li class="right"><pre>if (best &lt; x) best = x;</pre></li><li class="right"><pre>best = Math.max(best, x);</pre></li><li class="right"><pre>if (x &gt; best) best = x;</pre></li><li class=""><pre>if (x &gt; 0) best = x;</pre></li><li class=""><pre>if (x &lt; best) best = x;</pre></li><li class=""><pre>best = x;</pre></li><li class=""><pre>if (x != best) best = x;</pre></li></ol>
+<p class="ans"><b>Correct:</b> B, C, D</p>
+<h3>Explanation</h3><p>The program keeps the best value seen so far in best. It starts with the first number, 4, and looks at every number x in the array 4, 9, 2, 7.</p><p>The given line uses x &lt; best, so it keeps the smallest number. It prints 2. To keep the largest number, a new value must replace best when it is bigger.</p><p>Three lines do this: &quot;if (x &gt; best) best = x;&quot;, &quot;if (best &lt; x) best = x;&quot; (the same test written the other way round) and &quot;best = Math.max(best, x);&quot;. All three print 9.</p><p>The other choices fail. &quot;x == best&quot; or &quot;x != best&quot; test equality, not size. &quot;best = x;&quot; with no test always keeps the last number, 7. &quot;x &gt; 0&quot; is true for every number here, so the last number wins again.</p></section>
+<section><h2>Question 4 <small>(2 points)</small></h2>
+<p class="meta"><b>Topic:</b> Tree traversal: preorder on a binary search tree<br><b>Purpose:</b> Checks that you can build a binary search tree from inserts and that you know the order of a preorder walk (node, left, right). Tree traversal is a core DSA topic.</p>
+<p>The code builds a binary search tree. Preorder visits the node first, then the left side, then the right side. Choose the output.</p>
+<pre class="code"><span class="n"> 1</span> import java.util.*;
+<span class="n"> 2</span> 
+<span class="n"> 3</span> public class Main {
+<span class="n"> 4</span>     static class Node {
+<span class="n"> 5</span>         int value;
+<span class="n"> 6</span>         Node left, right;
+<span class="n"> 7</span>         Node(int value) { this.value = value; }
+<span class="n"> 8</span>     }
+<span class="n"> 9</span> 
+<span class="n">10</span>     static Node insert(Node node, int value) {
+<span class="n">11</span>         if (node == null) return new Node(value);
+<span class="n">12</span>         if (value &lt; node.value) node.left = insert(node.left, value);
+<span class="n">13</span>         else node.right = insert(node.right, value);
+<span class="n">14</span>         return node;
+<span class="n">15</span>     }
+<span class="n">16</span> 
+<span class="n">17</span>     static void preorder(Node node) {
+<span class="n">18</span>         if (node == null) return;
+<span class="n">19</span>         System.out.print(node.value + &quot; &quot;);
+<span class="n">20</span>         preorder(node.left);
+<span class="n">21</span>         preorder(node.right);
+<span class="n">22</span>     }
+<span class="n">23</span> 
+<span class="n">24</span>     public static void main(String[] args) {
+<span class="n">25</span>         Node root = null;
+<span class="n">26</span>         for (int v : new int[] {5, 3, 8, 1, 4}) {
+<span class="n">27</span>             root = insert(root, v);
+<span class="n">28</span>         }
+<span class="n">29</span>         preorder(root);
+<span class="n">30</span>         System.out.println();
+<span class="n">31</span>     }
+<span class="n">32</span> }</pre>
+<ol type="A" class="opts"><li class=""><pre>1 3 4 5 8</pre></li><li class="right"><pre>5 3 1 4 8</pre></li><li class=""><pre>5 4 1 4 8</pre></li><li class=""><pre>5 8 3 4 1</pre></li><li class=""><pre>8 5 4 3 1</pre></li><li class=""><pre>5 3 1 4 9</pre></li><li class=""><pre>6 3 1 4 8</pre></li><li class=""><pre>8 4 1 3 5</pre></li></ol>
+<p class="ans"><b>Correct:</b> B</p>
+<h3>Explanation</h3><p>In a binary search tree, a smaller value goes to the left and a bigger value goes to the right. Insert 5 first, so it is the root.</p><p>3 is smaller than 5, so it goes left. 8 is bigger, so it goes right. 1 is smaller than 5 and smaller than 3, so it goes left of 3. 4 is smaller than 5 and bigger than 3, so it goes right of 3.</p><p>Preorder prints the node first, then walks the left side, then the right side. Start at 5. Go left to 3, then to 1 and then to 4. Go right to 8. The output is 5 3 1 4 8.</p><p>The wrong choices are other orders. Inorder gives 1 3 4 5 8 (sorted). Postorder gives 1 4 3 8 5. Visiting the right side first gives a mirrored order.</p></section>
+<section><h2>Question 5 <small>(3 points)</small></h2>
+<p class="meta"><b>Topic:</b> Stack versus queue, and reading test results to find hidden code (inference)<br><b>Purpose:</b> This question practises the &quot;run tests&quot; tool that four real questions use. You cannot see the class, so you run the two tests, read the output, and pick the class that matches both. It also checks that you can tell a stack (last in, first out) from a queue (first in, first out). Points are given only after both tests are run.</p>
+<p>The class Bag is hidden. Run Test 1 and Test 2 to see the output for a and b. Then choose the class that gives the same output in both tests.</p>
+<pre class="code"><span class="n"> 1</span> // The class definition is hidden.
+<span class="n"> 2</span> // a and b are the two whole numbers supplied by each test.
+<span class="n"> 3</span> Bag s = new Bag();
+<span class="n"> 4</span> s.put(a);
+<span class="n"> 5</span> s.put(b);
+<span class="n"> 6</span> System.out.println(s.get());</pre>
+<p>Required tests:</p><ul><li>Test 1: a = 2, b = 2. Output: <code>12</code></li><li>Test 2: a = 8, b = 9. Output: <code>18</code></li></ul>
+<ol type="A" class="opts"><li class=""><pre>class Bag {
+    private final ArrayList&lt;Integer&gt; items = new ArrayList&lt;&gt;();
+
+    void put(int x) {
+        items.add(x * 2);
+    }
+
+    int get() {
+        return items.remove(items.size() - 1);
+    }
+}</pre></li><li class=""><pre>class Bag {
+    private final ArrayList&lt;Integer&gt; items = new ArrayList&lt;&gt;();
+
+    void put(int x) {
+        items.add(x + 10);
+    }
+
+    int get() {
+        return items.remove(items.size() - 1);
+    }
+}</pre></li><li class="right"><pre>class Bag {
+    private final ArrayList&lt;Integer&gt; items = new ArrayList&lt;&gt;();
+
+    void put(int x) {
+        items.add(x + 10);
+    }
+
+    int get() {
+        return items.remove(0);
+    }
+}</pre></li><li class=""><pre>class Bag {
+    private final ArrayList&lt;Integer&gt; items = new ArrayList&lt;&gt;();
+
+    void put(int x) {
+        items.add(x);
+    }
+
+    int get() {
+        return items.remove(0);
+    }
+}</pre></li><li class=""><pre>class Bag {
+    private final ArrayList&lt;Integer&gt; items = new ArrayList&lt;&gt;();
+
+    void put(int x) {
+        items.add(x * 2);
+    }
+
+    int get() {
+        return items.remove(0);
+    }
+}</pre></li><li class=""><pre>class Bag {
+    private final ArrayList&lt;Integer&gt; items = new ArrayList&lt;&gt;();
+
+    void put(int x) {
+        items.add(x + 1);
+    }
+
+    int get() {
+        return items.remove(items.size() - 1);
+    }
+}</pre></li><li class=""><pre>class Bag {
+    private final ArrayList&lt;Integer&gt; items = new ArrayList&lt;&gt;();
+
+    void put(int x) {
+        items.add(x);
+    }
+
+    int get() {
+        return items.remove(items.size() - 1);
+    }
+}</pre></li><li class=""><pre>class Bag {
+    private final ArrayList&lt;Integer&gt; items = new ArrayList&lt;&gt;();
+
+    void put(int x) {
+        items.add(x + 1);
+    }
+
+    int get() {
+        return items.remove(0);
+    }
+}</pre></li></ol>
+<p class="ans"><b>Correct:</b> C</p>
+<h3>Explanation</h3><p>The class Bag is hidden. The program puts a, then b, and prints one item taken out of the bag.</p><p>Test 1 uses a = 2 and b = 2 and prints 12. The two values are equal, so this test cannot show the order. It does show that the bag adds 10 to each value that goes in.</p><p>Test 2 uses a = 8 and b = 9 and prints 18. The first value put in was 8, and 8 + 10 = 18. So the bag gives back the first item first, which is a queue. A stack would have printed 19.</p><p>Only one class, the one with items.add(x + 10) and items.remove(0), matches both tests. Each wrong class differs from it in the amount added or in the order, so the two tests tell them apart.</p></section>
+<section><h2>Question 6 <small>(2 points)</small></h2>
+<p class="meta"><b>Topic:</b> Big-O time complexity (loop over n items)<br><b>Purpose:</b> Checks that you can read a simple loop and name how its running time grows with the input size n. This is the base of all complexity analysis.</p>
+<p>Array a has n numbers. Choose the Big-O time of method sum.</p>
+<pre class="code"><span class="n"> 1</span> import java.util.*;
+<span class="n"> 2</span> 
+<span class="n"> 3</span> public class Main {
+<span class="n"> 4</span>     static int sum(int[] a) {
+<span class="n"> 5</span>         int total = 0;
+<span class="n"> 6</span>         for (int x : a) {
+<span class="n"> 7</span>             total += x;
+<span class="n"> 8</span>         }
+<span class="n"> 9</span>         return total;
+<span class="n">10</span>     }
+<span class="n">11</span> 
+<span class="n">12</span>     public static void main(String[] args) {
+<span class="n">13</span>         System.out.println(sum(new int[] {1, 2, 3}));
+<span class="n">14</span>     }
+<span class="n">15</span> }</pre>
+<ol type="A" class="opts"><li class="right"><pre>O(n)</pre></li><li class=""><pre>O(n!)</pre></li><li class=""><pre>O(log n)</pre></li><li class=""><pre>O(n log n)</pre></li><li class=""><pre>O(n^2)</pre></li><li class=""><pre>O(n^3)</pre></li><li class=""><pre>O(2^n)</pre></li><li class=""><pre>O(1)</pre></li></ol>
+<p class="ans"><b>Correct:</b> A</p>
+<h3>Explanation</h3><p>Big-O describes how the number of steps grows when the input gets bigger. We ignore small details and keep the main growth.</p><p>Method sum has one loop. The loop visits each of the n numbers one time and does a constant amount of work for each one (one addition). So the work is about n steps.</p><p>This is O(n), called linear time: if n doubles, the time doubles. O(1) would mean no loop. O(n^2) would need a loop inside a loop.</p></section>
+</body></html>

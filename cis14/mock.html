@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock</title>
+<style>
+:root{--ink:#17283e;--line:#cdd8e6;--blue:#1f5fbf;--green:#1e7a3c;--bg:#f5f8fc}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px}
+header h1{margin:0;font-size:1.35rem}header p{margin:2px 0 0;color:#4a5b72}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 20px 40px}
+#before{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:.92rem}#before ul{padding-left:18px;margin:4px 0}
+#before h2{margin-top:0;font-size:1.05rem}#before h3{margin:14px 0 6px;font-size:1.02rem}
+.notice{border-left:4px solid var(--blue);background:#eef4fd;padding:10px 14px;border-radius:4px}
+.btn,.nav,#start,#dl{font:inherit;padding:10px 16px;border-radius:8px;border:1px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;min-height:44px}
+#start,#dl{background:var(--blue);color:#fff}
+.btn:hover,.nav:hover:not(:disabled){background:#eef4fd}#start:hover,#dl:hover{background:#174b96}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid #f0a000;outline-offset:2px}
+#exam{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}#exam>div{min-width:0}.side{display:flex;flex-direction:column;gap:14px}
+@media(max-width:820px){#exam{grid-template-columns:minmax(0,1fr)}}
+nav#menu{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+nav#menu h2{margin:0 0 8px;font-size:1.05rem}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.mb{font:inherit;font-size:.9rem;padding:8px 0;border:2px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;min-height:40px}
+.mb.done{background:var(--green);border-color:var(--green);color:#fff}
+.mb.cur{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+#count{margin:10px 0 0;font-size:.9rem;color:#33465f}
+#qpane{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+#qpane h2{margin:0 0 8px}#qpane h2 small{font-weight:400;color:#4a5b72;font-size:.85rem}#qpane h2:focus{outline:none}
+#qpane h3{margin:18px 0 8px;font-size:1.02rem}
+.problem{margin:0 0 12px}
+.codewrap{margin:10px 0;position:relative}
+.codelabel{font-size:.8rem;color:#4a5b72;margin-bottom:2px}
+pre{margin:0}
+pre.code{background:#0f1b2d;color:#e8eef7;border-radius:8px;padding:12px 4px;overflow:auto;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:4;max-height:312px;overflow:auto;-webkit-overflow-scrolling:touch;box-shadow:inset 8px 0 8px -8px rgba(0,0,0,.6),inset -8px 0 8px -8px rgba(0,0,0,.6)}
+pre.code .ln{display:block;padding:0 12px 0 0;white-space:pre}
+pre.code .ln i{display:inline-block;width:2.6em;text-align:right;margin-right:12px;color:#7d8fa8;font-style:normal}
+pre.code .chg{background:rgba(255,196,0,.22)}
+.pager{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfdff}
+.pagerhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.strip{display:flex;gap:4px;flex-wrap:wrap}
+.sq{display:inline-block;min-width:30px;padding:2px 6px;text-align:center;border:1px solid var(--line);border-radius:6px;font-size:.85rem;background:#fff}
+.sq.on{border-color:var(--blue);font-weight:700}.sq.tick{background:#e5f4ea;border-color:var(--green)}
+.row{display:flex;gap:12px;align-items:flex-start;min-height:52px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;margin:6px 0}
+.row:hover{background:#f0f6ff}.row.checked{background:#e3efff;border-color:var(--blue)}
+.row input{width:22px;height:22px;margin:3px 0 0;flex:none}
+.optmain{flex:1;min-width:0}
+.optpre{font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;display:block;margin-top:2px}
+.opttext{overflow-wrap:anywhere}
+.pbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.boxgroup{margin:0 0 14px}.boxgroup label{display:block;font-weight:600;margin-bottom:4px}
+.box,.num{font:15px ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #8aa0bd;border-radius:8px;width:min(100%,520px);min-height:44px}
+fieldset.yn{border:1px solid var(--line);border-radius:10px;padding:10px 12px}fieldset.yn legend{font-weight:600;padding:0 6px}
+.need{color:#8a4b00;margin:12px 0 0;min-height:1.4em}
+.lock,.muted{color:#4a5b72}
+.tool{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfdff}.tool h3{margin-top:0}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.test{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff}.inputs{margin:6px 0;font-family:ui-monospace,Menlo,monospace;font-size:.9rem}
+.out{background:#f1f5fa;border:1px solid var(--line);border-radius:6px;padding:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px ui-monospace,Menlo,monospace;margin:4px 0}
+details.optional{margin-top:12px}details.optional summary{cursor:pointer;font-weight:600}
+.optin{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}.optin label{display:flex;flex-direction:column;font-size:.9rem}.optin .num{width:140px}
+.err{color:#a32b21;min-height:1.2em}
+.oprow{margin:8px 0}
+footer.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+#dl{display:flex;flex-direction:column;align-items:center;line-height:1.25}#dl small{font-weight:400;font-size:.78rem;opacity:.95}
+@media print{body{display:none!important}}
+</style></head>
+<body>
+<header><h1 id="title">Mock</h1><p id="sub"></p></header>
+<div class="wrap">
+<div id="exam">
+<div class="side">
+<section id="before" aria-labelledby="bh">
+<h2 id="bh">Before you begin</h2>
+<h3>Saving</h3>
+<p class="notice"><b>Don't clear site data, change browser or device, or use a private/incognito window during the exam.</b></p>
+<h3>Finishing</h3>
+<ul>
+<li>When you are ready to submit, use the Download answers button at the bottom and send the file as you were instructed.</li>
+<li>If the download does not work, use the Copy answers button next to it, then paste the copied text as you were instructed.</li>
+</ul>
+<h3>Using the exam</h3>
+<ul>
+<li>Questions appear one at a time. Use the question menu to move between them in any order.</li>
+<li>Answer choices appear one at a time: use Previous choice and Next choice to read all of them.</li>
+</ul>
+<p id="mocknote" class="notice" hidden>This is a practice page with a few easy questions. Nothing is scored, and the file you download here cannot be graded.</p>
+</section>
+<nav id="menu" aria-label="Question menu"><h2>Question menu</h2><div id="grid"></div><p id="count" role="status" aria-live="polite"></p></nav>
+</div>
+<div>
+<section id="qpane" aria-live="off"></section>
+<footer class="bar"><button id="prev" class="nav" type="button">Previous</button><button id="next" class="nav" type="button">Next question</button><button id="dl" type="button">Download answers when you are ready to submit<small id="dlsmall"></small></button><button id="cp" class="nav" type="button">Copy answers</button></footer>
+<p class="muted">If the download does not work, use Copy answers and paste the text as instructed.</p><p id="cpstatus" role="status"></p><textarea id="cpbox" hidden readonly rows="8" aria-label="Answers text" style="width:100%;font:13px ui-monospace,Menlo,monospace"></textarea>
+</div>
+</div>
+</div>
+<script>
+const CONFIG={"title":"Mock","versionKey":"cpp-mock-version","stateKey":"cpp-mock-state","filePrefix":"cpp-mock","format":"cpp-oop-mock-1","mock":true,"fixed":"mock"};
+const PAPERS={"mock":[{"type":"single","pts":2,"text":"Choose the exact output of the program.","code":{"label":"Code","lines":["int main() {","    int apples = 7;","    int pears = 3;","    int bag = apples + pears * 2;","    cout << bag << endl;","}"],"numbered":true},"options":["10","1","13","21","11","15","2","-4"],"optfmt":"output","id":"q1"},{"type":"boxes","pts":2,"text":"Type the two lines the program prints.","code":{"label":"Code","lines":["int main() {","    int coins = 5;","    int total = coins * 3;","    cout << total << endl;","    total = total - 4;","    cout << total + coins << endl;","}"],"numbered":true},"labels":["Output line 1","Output line 2"],"id":"q2"},{"type":"mod","pts":3,"text":"The program should add the numbers 1, 2, 3 and 4, but its output is wrong. Each choice below replaces code line 3, one choice at a time. The corrected program should print: 10.","code":{"label":"Code","lines":["int main() {","    int total = 0;","    for (int i = 1; i < 4; i++) {","        total += i;","    }","    cout << total << endl;","}"],"numbered":true},"options":["for (int i = 1; i <= 3; i++) {","for (int i = 1; i <= 5; i++) {","for (int i = 1; i <= 4; i++) {","for (int i = 0; i <= 4; i++) {","for (int i = 1; i <= 4; i += 2) {","for (int i = 2; i <= 4; i++) {","for (int i = 0; i < 4; i++) {","for (int i = 1; i < 4; i++) {"],"optfmt":"code","changeLine":3,"id":"q3"},{"type":"inv","pts":6,"text":"The function addBonus should return the coins with a bonus coin added, and the vector coins in main must stay unchanged. Read the program and answer both parts: first say whether coins changes when the program runs, then choose the replacement for code line 1 that fixes the function without changing any other line. If there is nothing wrong with the code, select the choice \"No repair needed\".","code":{"label":"Code","lines":["vector<int> addBonus(vector<int>& coins) {","    coins.push_back(5);","    return coins;","}","int main() {","    vector<int> coins = {1, 2};","    vector<int> more = addBonus(coins);","    cout << coins.size() << \" \" << more.size() << endl;","}"],"numbered":true},"options":["vector<int> addBonus(vector<int>&& coins) {","// No repair needed: keep line 1 as it is","vector<int> addBonus(vector<int>* coins) {","vector<int> addBonus(vector<int> coins) {","vector<int> addBonus(vector<int> coins, int n) {","vector<int> addBonus(const vector<int>& coins) {","vector<int> addBonus(vector<int>& coins) {","vector<int> addBonus(int coins) {"],"optfmt":"code","changeLine":1,"yesno":"Does the vector coins in main change when the program runs?","id":"q4"},{"type":"tool","pts":3,"text":"The code below uses a class whose definition is hidden. Run Test 1 and Test 2 to see what the code prints for the values of a and b. Then choose the class definition that gives the same output in both tests.","code":{"label":"Test code (the definition is hidden)","lines":["// The class definition is hidden.","int main() {","    int a, b;","    cin >> a >> b;","    Basket x(a);","    cout << x.add(b) << endl;","}"],"numbered":true},"options":["class Basket {\n    int n;\npublic:\n    Basket(int v) : n(v) { }\n    int add(int b) const { return n - b; }\n};","class Basket {\n    int n;\npublic:\n    Basket(int v) : n(v) { }\n    int add(int b) const { return n + b + 1; }\n};","class Basket {\n    int n;\npublic:\n    Basket(int v) : n(v) { }\n    int add(int b) const { return n * n + b; }\n};","class Basket {\n    int n;\npublic:\n    Basket(int v) : n(v) { }\n    int add(int b) const { return n + 2 * b; }\n};","class Basket {\n    int n;\npublic:\n    Basket(int v) : n(v) { }\n    int add(int b) const { return 2 * n + b; }\n};","class Basket {\n    int n;\npublic:\n    Basket(int v) : n(v) { }\n    int add(int b) const { return n + b; }\n};","class Basket {\n    int n;\npublic:\n    Basket(int v) : n(v) { }\n    int add(int b) const { return n * b + 1; }\n};","class Basket {\n    int n;\npublic:\n    Basket(int v) : n(v) { }\n    int add(int b) const { return n * b; }\n};"],"optfmt":"code","tool":{"names":["a","b"],"min":1,"max":9,"required":[[2,8],[7,8]],"table":{"1,1":"2","1,2":"3","1,3":"4","1,4":"5","1,5":"6","1,6":"7","1,7":"8","1,8":"9","1,9":"10","2,1":"5","2,2":"6","2,3":"7","2,4":"8","2,5":"9","2,6":"10","2,7":"11","2,8":"12","2,9":"13","3,1":"10","3,2":"11","3,3":"12","3,4":"13","3,5":"14","3,6":"15","3,7":"16","3,8":"17","3,9":"18","4,1":"17","4,2":"18","4,3":"19","4,4":"20","4,5":"21","4,6":"22","4,7":"23","4,8":"24","4,9":"25","5,1":"26","5,2":"27","5,3":"28","5,4":"29","5,5":"30","5,6":"31","5,7":"32","5,8":"33","5,9":"34","6,1":"37","6,2":"38","6,3":"39","6,4":"40","6,5":"41","6,6":"42","6,7":"43","6,8":"44","6,9":"45","7,1":"50","7,2":"51","7,3":"52","7,4":"53","7,5":"54","7,6":"55","7,7":"56","7,8":"57","7,9":"58","8,1":"65","8,2":"66","8,3":"67","8,4":"68","8,5":"69","8,6":"70","8,7":"71","8,8":"72","8,9":"73","9,1":"82","9,2":"83","9,3":"84","9,4":"85","9,5":"86","9,6":"87","9,7":"88","9,8":"89","9,9":"90"}},"id":"q5"},{"type":"single","pts":2,"text":"The program should print a row of numbers. Each choice below replaces code line 3, one choice at a time. The program must print exactly: 1 2 3.","code":{"label":"Code","lines":["int main() {","    int fish = 3;","    // line 3: replaced by one of the choices","    cout << endl;","}"],"numbered":true},"options":["for (int i = fish; i >= 1; i--) cout << i << \" \";","for (int i = 1; i <= fish; i++) cout << i << \" \";","for (int i = 1; i <= fish; i += 2) cout << i << \" \";","for (int i = 1; i < fish; i++) cout << i << \" \";","for (int i = 0; i <= fish; i++) cout << i << \" \";","cout << fish << \" \";","for (int i = 1; i <= fish; i++) cout << i * 2 << \" \";","for (int i = fish; i > 1; i--) cout << i << \" \";"],"optfmt":"code","changeLine":3,"id":"q6"}]};
+// Shared by the candidate page, the mock page and the instructor tool. Contains no keys.
+const LETTERS = 'ABCDEFGH';
+function problemStatement(q) {
+  let t = q.text;
+  if (q.type === 'multi' && !/Select all that apply\./.test(t)) t += ' Select all that apply.';
+  if (q.type === 'mod' && !/Select all that apply\./.test(t)) t += ' More than one answer may be correct. Select all that apply.';
+  return t;
+}
+function normBox(s) { return String(s == null ? '' : s).trim().replace(/\s+/g, ' '); }
+function isAnswered(q, a) {
+  if (a == null) return false;
+  if (q.type === 'single') return typeof a === 'string' && LETTERS.includes(a) && a.length === 1;
+  if (q.type === 'multi' || q.type === 'mod') return Array.isArray(a) && a.length > 0;
+  if (q.type === 'boxes') return Array.isArray(a) && a.length === q.labels.length && a.every(x => normBox(x) !== '');
+  if (q.type === 'inv') return (a.changed === 'yes' || a.changed === 'no') && typeof a.repair === 'string' && a.repair.length === 1 && LETTERS.includes(a.repair);
+  if (q.type === 'tool') return Array.isArray(a.required) && a.required[0] === true && a.required[1] === true && typeof a.choice === 'string' && a.choice.length === 1 && LETTERS.includes(a.choice);
+  return false;
+}
+function missingText(q, a) {
+  a = a || {};
+  const need = [];
+  if (q.type === 'inv') { if (a.changed !== 'yes' && a.changed !== 'no') need.push('the Yes/No answer above'); if (!a.repair) need.push('a repair choice'); }
+  if (q.type === 'tool') { const r = a.required || []; if (!r[0]) need.push('Test 1'); if (!r[1]) need.push('Test 2'); if (!a.choice) need.push('a choice'); }
+  if (q.type === 'boxes') { const n = q.labels.filter((_, i) => normBox((a || [])[i]) === '').length; if (n) need.push(n + ' empty box' + (n > 1 ? 'es' : '')); }
+  return need;
+}
+
+// Candidate page logic. CONFIG and PAPERS are defined before this script by the shell.
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const ids = Object.keys(PAPERS);
+  function pickVersion() {
+    const a = new Uint32Array(1), lim = Math.floor(4294967296 / ids.length) * ids.length;
+    do { crypto.getRandomValues(a); } while (a[0] >= lim);
+    return ids[a[0] % ids.length];
+  }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  let seed = store(CONFIG.versionKey);
+  if (!seed || !PAPERS[seed]) { seed = CONFIG.fixed || pickVersion(); store(CONFIG.versionKey, seed); }
+  const Q = PAPERS[seed];
+  const stateKey = CONFIG.stateKey + '-' + seed;
+  let S = { answers: {}, started: false, cur: 0 };
+  try { const raw = store(stateKey); if (raw) { const p = JSON.parse(raw); if (p && typeof p.answers === 'object') S = Object.assign(S, p); } } catch (e) {}
+  const pages = {};
+  const saveS = () => store(stateKey, JSON.stringify(S));
+  const total = Q.reduce((a, q) => a + q.pts, 0);
+  document.title = CONFIG.title;
+  $('title').textContent = CONFIG.title;
+  if (CONFIG.mock) $('mocknote').hidden = false;
+  $('sub').textContent = Q.length + ' questions \u00b7 ' + total + ' points';
+
+  function answeredCount() { return Q.filter(q => isAnswered(q, S.answers[q.id])).length; }
+  function renderMenu() {
+    $('grid').innerHTML = Q.map((q, i) => {
+      const done = isAnswered(q, S.answers[q.id]);
+      return '<button type="button" class="mb' + (done ? ' done' : '') + (i === S.cur ? ' cur' : '') + '" data-i="' + i + '" aria-label="Question ' + (i + 1) + (done ? ', answered' : '') + '"' + (i === S.cur ? ' aria-current="true"' : '') + '>' + (i + 1) + (done ? '<span aria-hidden="true"> \u2713</span>' : '') + '</button>';
+    }).join('');
+    const n = answeredCount();
+    $('count').textContent = n + ' of ' + Q.length + ' questions answered. Missing ' + (Q.length - n) + ' to be answered.';
+    $('dlsmall').textContent = n + ' of ' + Q.length + ' questions answered';
+  }
+  function codeBlock(c, changeLine) {
+    if (!c) return '';
+    return '<div class="codewrap"><div class="codelabel">' + esc(c.label) + '</div><pre class="code" tabindex="0">' + c.lines.map((l, i) => '<span class="ln' + (changeLine === i + 1 ? ' chg' : '') + '">' + (c.numbered ? '<i>' + (i + 1) + '</i>' : '') + esc(l) + '\n</span>').join('') + '</pre></div>';
+  }
+  function optBody(q, o) {
+    if (q.optfmt === 'code' || q.optfmt === 'output') return '<pre class="optpre">' + esc(o) + '</pre>';
+    return '<span class="opttext">' + esc(o) + '</span>';
+  }
+  function choicePager(q, a, multi, locked) {
+    if (locked) return '<p class="lock" role="status">The choices unlock after you run both required tests.</p>';
+    const p = pages[q.id] || 0, n = q.options.length;
+    const sel = multi ? (a || []) : (a ? [a] : []);
+    const L = LETTERS[p];
+    return '<div class="pager" data-q="' + q.id + '"><div class="pagerhead"><b>Choice ' + (p + 1) + ' of ' + n + '</b><span class="strip" aria-hidden="true">' + q.options.map((_, i) => '<span class="sq' + (i === p ? ' on' : '') + (sel.includes(LETTERS[i]) ? ' tick' : '') + '">' + LETTERS[i] + (sel.includes(LETTERS[i]) ? '\u2713' : '') + '</span>').join('') + '</span></div>' +
+      '<label class="row' + (sel.includes(L) ? ' checked' : '') + '"><input type="' + (multi ? 'checkbox' : 'radio') + '" name="c-' + q.id + '" value="' + L + '"' + (sel.includes(L) ? ' checked' : '') + '><span class="optmain"><b>' + L + '.</b> ' + optBody(q, q.options[p]) + '</span></label>' +
+      '<div class="pbtns"><button type="button" class="nav" data-act="pprev"' + (p === 0 ? ' disabled' : '') + '>Previous choice</button><button type="button" class="nav" data-act="pnext"' + (p === n - 1 ? ' disabled' : '') + '>Next choice</button></div></div>';
+  }
+  function toolPanel(q, a) {
+    const t = q.tool, r = (a && a.required) || [false, false], runs = (a && a.runs) || {};
+    const res = (i) => r[i] ? '<pre class="out">' + esc(t.table[t.required[i].join(',')]) + '</pre>' : '<p class="muted">Not run yet.</p>';
+    const optKeys = Object.keys(runs).filter(k => runs[k]);
+    return '<div class="tool" data-q="' + q.id + '"><h3>Required tool</h3><div class="tests">' + [0, 1].map(i => '<div class="test"><button type="button" class="btn" data-act="req" data-i="' + i + '">Run Test ' + (i + 1) + (r[i] ? ' again' : '') + '</button><div class="inputs">' + t.names.map((n, j) => esc(n) + ' = ' + t.required[i][j]).join(', ') + '</div><div id="res-' + i + '">' + res(i) + '</div></div>').join('') + '</div>' +
+      '<details class="optional"' + (S.toolOpen === q.id ? ' open' : '') + '><summary>Try other inputs (optional)</summary><div class="optin">' + t.names.map((n, j) => '<label>' + esc(n) + ' (' + t.min + ' to ' + t.max + ')<input type="number" min="' + t.min + '" max="' + t.max + '" step="1" inputmode="numeric" class="num" data-j="' + j + '" value="' + ((S.toolIn && S.toolIn[q.id] && S.toolIn[q.id][j]) || '') + '"></label>').join('') + '<button type="button" class="btn" data-act="opt">Run these inputs</button></div><p class="err" id="toolerr" role="alert"></p><div id="optres">' + optKeys.reverse().map(k => '<div class="oprow"><b>' + t.names.map((n, j) => esc(n) + ' = ' + k.split(',')[j]).join(', ') + '</b><pre class="out">' + esc(t.table[k]) + '</pre></div>').join('') + '</div></details></div>';
+  }
+  function questionHTML(q, i) {
+    const a = S.answers[q.id];
+    let h = '<h2 id="qtitle" tabindex="-1">Question ' + (i + 1) + ' <small>(' + q.pts + (q.pts === 1 ? ' point' : ' points') + ')</small></h2><p class="problem"><b>Problem:</b> ' + esc(problemStatement(q)) + '</p>' + codeBlock(q.code, q.changeLine);
+    h += '<h3>Answer</h3>';
+    if (q.type === 'single') h += choicePager(q, a, false);
+    else if (q.type === 'multi' || q.type === 'mod') h += choicePager(q, a, true);
+    else if (q.type === 'boxes') h += '<div class="boxes">' + q.labels.map((l, k) => '<div class="boxgroup"><label for="b-' + k + '">' + esc(l) + '</label><input id="b-' + k + '" type="text" class="box" data-k="' + k + '" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc((a || [])[k] || '') + '"></div>').join('') + '</div>';
+    else if (q.type === 'inv') {
+      const ch = a && a.changed;
+      h += '<fieldset class="yn"><legend>' + esc(q.yesno) + '</legend>' + ['yes', 'no'].map(v => '<label class="row' + (ch === v ? ' checked' : '') + '"><input type="radio" name="yn" value="' + v + '"' + (ch === v ? ' checked' : '') + '><span class="optmain"><b>' + (v === 'yes' ? 'Yes' : 'No') + '</b></span></label>').join('') + '</fieldset><h3>Repair</h3>' + choicePager(q, a && a.repair, false);
+    } else if (q.type === 'tool') {
+      const ok = a && a.required && a.required[0] && a.required[1];
+      h += toolPanel(q, a) + '<h3>Choose the matching code</h3>' + choicePager(q, a && a.choice, false, !ok);
+    }
+    const m = isAnswered(q, a) ? [] : missingText(q, a);
+    if ((q.type === 'inv' || q.type === 'tool') && m.length) h += '<p class="need" id="need">Still needed to count as answered: ' + m.join(', ') + '.</p>';
+    else h += '<p class="need" id="need"></p>';
+    return h;
+  }
+  function render(focus) {
+    const q = Q[S.cur];
+    $('qpane').innerHTML = questionHTML(q, S.cur);
+    renderMenu();
+    $('prev').disabled = S.cur === 0;
+    $('next').disabled = S.cur === Q.length - 1;
+    if (focus) $('qtitle').focus({ preventScroll: true });
+  }
+  function refreshNeed() {
+    const q = Q[S.cur], a = S.answers[q.id], el = $('need');
+    if (!el) return;
+    const m = isAnswered(q, a) ? [] : missingText(q, a);
+    el.textContent = ((q.type === 'inv' || q.type === 'tool') && m.length) ? 'Still needed to count as answered: ' + m.join(', ') + '.' : '';
+  }
+  function go(i, focus) { S.cur = Math.max(0, Math.min(Q.length - 1, i)); saveS(); render(focus !== false); }
+
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    if (b.classList.contains('mb')) { go(+b.dataset.i); return; }
+    const q = Q[S.cur];
+    if (b.dataset.act === 'pprev') { pages[q.id] = Math.max(0, (pages[q.id] || 0) - 1); render(false); }
+    else if (b.dataset.act === 'pnext') { pages[q.id] = Math.min(q.options.length - 1, (pages[q.id] || 0) + 1); render(false); }
+    else if (b.dataset.act === 'req') {
+      const i = +b.dataset.i, a = S.answers[q.id] = S.answers[q.id] || { required: [false, false], runs: {} };
+      const was = a.required[0] && a.required[1];
+      a.required[i] = true; saveS();
+      if (!was && a.required[0] && a.required[1]) render(false);
+      else { const t = q.tool; $('res-' + i).innerHTML = '<pre class="out">' + esc(t.table[t.required[i].join(',')]) + '</pre>'; b.textContent = 'Run Test ' + (i + 1) + ' again'; renderMenu(); refreshNeed(); }
+    } else if (b.dataset.act === 'opt') {
+      const t = q.tool, vals = [...document.querySelectorAll('.num')].map(x => x.value.trim()), err = $('toolerr');
+      S.toolIn = S.toolIn || {}; S.toolIn[q.id] = vals; S.toolOpen = q.id;
+      const nums = vals.map(v => /^-?\d+$/.test(v) ? Number(v) : NaN);
+      if (nums.some(n => !(n >= t.min && n <= t.max))) { err.textContent = 'Enter whole numbers from ' + t.min + ' to ' + t.max + ' in every field.'; saveS(); return; }
+      err.textContent = '';
+      const a = S.answers[q.id] = S.answers[q.id] || { required: [false, false], runs: {} };
+      a.runs = a.runs || {}; const k = nums.join(','); delete a.runs[k]; a.runs[k] = true; saveS();
+      $('optres').innerHTML = Object.keys(a.runs).reverse().map(kk => '<div class="oprow"><b>' + t.names.map((n, j) => esc(n) + ' = ' + kk.split(',')[j]).join(', ') + '</b><pre class="out">' + esc(t.table[kk]) + '</pre></div>').join('');
+    }
+  });
+  const refocus = () => { const i = document.querySelector('.row.checked input') || document.querySelector('.pager input'); if (i) i.focus({ preventScroll: true }); };
+  document.addEventListener('change', ev => {
+    const q = Q[S.cur], el = ev.target;
+    if (el.matches('.pager input')) {
+      const L = el.value;
+      if (q.type === 'single') S.answers[q.id] = L;
+      else if (q.type === 'multi' || q.type === 'mod') { const s = new Set(S.answers[q.id] || []); el.checked ? s.add(L) : s.delete(L); S.answers[q.id] = [...s].sort(); if (!S.answers[q.id].length) delete S.answers[q.id]; }
+      else if (q.type === 'inv') { const a = S.answers[q.id] = S.answers[q.id] || {}; a.repair = L; }
+      else if (q.type === 'tool') { const a = S.answers[q.id] = S.answers[q.id] || { required: [false, false], runs: {} }; a.choice = L; }
+      saveS(); render(false); refocus();
+    } else if (el.name === 'yn') { const a = S.answers[q.id] = S.answers[q.id] || {}; a.changed = el.value; saveS(); render(false); refocus(); }
+  });
+  document.addEventListener('input', ev => {
+    const q = Q[S.cur], el = ev.target;
+    if (el.classList.contains('box')) {
+      const a = S.answers[q.id] = S.answers[q.id] || q.labels.map(() => '');
+      a[+el.dataset.k] = el.value; saveS(); renderMenu();
+    }
+  });
+  $('prev').onclick = () => go(S.cur - 1);
+  $('next').onclick = () => go(S.cur + 1);
+  function buildData() {
+    const answers = {};
+    Q.forEach(q => { const a = S.answers[q.id]; if (a == null) return; if (q.type === 'tool') answers[q.id] = { choice: a.choice || null, required: [!!(a.required && a.required[0]), !!(a.required && a.required[1])] }; else answers[q.id] = a; });
+    const now = new Date();
+    return { stamp: now.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z'), data: { format: CONFIG.format, assessment: CONFIG.title, seed: seed, exportedAt: now.toISOString(), answers: answers } };
+  }
+  $('dl').onclick = () => {
+    const d = buildData();
+    const blob = new Blob([JSON.stringify(d.data, null, 1)], { type: 'application/json' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = CONFIG.filePrefix + (CONFIG.mock ? '' : '-' + seed) + '-' + d.stamp + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
+  };
+  $('cp').onclick = async () => {
+    const text = JSON.stringify(buildData().data, null, 1), st = $('cpstatus'), box = $('cpbox');
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+    if (!ok) { box.hidden = false; box.value = text; box.focus(); box.select(); try { ok = document.execCommand('copy'); } catch (e) {} }
+    st.textContent = ok ? 'Answers copied. Paste them as instructed.' : 'Copy did not work automatically. The answers are in the box below: select all of it, copy it, and paste it as instructed.';
+    if (ok) box.hidden = true;
+  };
+  const inField = t => t && t.closest && t.closest('input,textarea');
+  ['copy', 'cut', 'dragstart', 'contextmenu', 'selectstart'].forEach(e => document.addEventListener(e, ev => { if (!inField(ev.target)) ev.preventDefault(); }));
+  document.addEventListener('keydown', ev => { if ((ev.ctrlKey || ev.metaKey) && ['p', 'a', 's'].includes(ev.key.toLowerCase()) && !(ev.key.toLowerCase() === 'a' && inField(ev.target))) ev.preventDefault(); });
+  render(false);
+  window.__cpp = { Q, S, seed, render };
+})();
+
+</script></body></html>
