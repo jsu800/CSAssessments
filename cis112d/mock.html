@@ -10,34 +10,35 @@ input,textarea{-webkit-user-select:text;user-select:text}
 header{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px}
 header h1{margin:0;font-size:1.35rem}header p{margin:2px 0 0;color:#4a5b72}
 .wrap{max-width:1180px;margin:0 auto;padding:16px 20px 40px}
-#before{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:.92rem}#before ul{padding-left:18px;margin:4px 0}
-#before h2{margin-top:0;font-size:1.05rem}#before h3{margin:14px 0 6px;font-size:1.02rem}
+#before ul{padding-left:18px;margin:4px 0}
+#before{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:.92rem}#before h2{margin:0 0 2px;font-size:1.05rem}#before h3{margin:10px 0 4px;font-size:1rem}#before .notice{margin:4px 0 0}#before summary{cursor:pointer;font-weight:600;margin-top:12px}#before .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 28px}
 .notice{border-left:4px solid var(--blue);background:#eef4fd;padding:10px 14px;border-radius:4px}
 .btn,.nav,#start,#dl{font:inherit;padding:10px 16px;border-radius:8px;border:1px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;min-height:44px}
 #start,#dl{background:var(--blue);color:#fff}
 .btn:disabled{background:#e6e8eb;border-color:#b5bac1;color:#7b828c;cursor:default}.btn:hover:not(:disabled),.nav:hover:not(:disabled){background:#eef4fd}#start:hover,#dl:hover{background:#174b96}
 button:disabled{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:3px solid #f0a000;outline-offset:2px}
-#exam{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}#exam>div{min-width:0}.side{display:flex;flex-direction:column;gap:14px}
-@media(max-width:820px){#exam{grid-template-columns:minmax(0,1fr)}}
+#exam{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}#exam>div{min-width:0}.side{display:flex;flex-direction:column;gap:14px}
 nav#menu{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
-nav#menu h2{margin:0 0 8px;font-size:1.05rem}
-#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+nav#menu h2{margin:0 0 8px;font-size:1.05rem}nav#menu{padding:10px 14px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
 .mb{font:inherit;font-size:.9rem;padding:8px 0;border:2px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;min-height:40px}
 .mb.done{background:var(--green);border-color:var(--green);color:#fff}
 .mb.cur{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
-#count{margin:10px 0 0;font-size:.9rem;color:#33465f}
+#count{margin:8px 0 0;font-size:.9rem;color:#33465f}
 #qpane{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
 #qpane h2{margin:0 0 8px}#qpane h2 small{font-weight:400;color:#4a5b72;font-size:.85rem}#qpane h2:focus{outline:none}
 #qpane h3{margin:18px 0 8px;font-size:1.02rem}
 .problem{margin:0 0 12px}
 .codewrap{margin:10px 0;position:relative}
+.diagwrap{margin:10px 0}.diag{border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px;overflow:auto;text-align:center}.diag svg,.optsvg svg{max-width:100%;height:auto}.optsvg{display:block;margin-top:4px}
 .codelabel{font-size:.8rem;color:#4a5b72;margin-bottom:2px}
 pre{margin:0}
-pre.code{background:#0f1b2d;color:#e8eef7;border-radius:8px;padding:12px 4px;overflow:auto;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:4;max-height:312px;overflow:auto;box-shadow:inset 8px 0 8px -8px rgba(0,0,0,.6),inset -8px 0 8px -8px rgba(0,0,0,.6)}
+pre.code{background:#0f1b2d;color:#e8eef7;border-radius:8px;padding:12px 4px;overflow:auto;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:4;max-height:339px;overflow:auto;resize:none;box-shadow:inset 8px 0 8px -8px rgba(0,0,0,.6),inset -8px 0 8px -8px rgba(0,0,0,.6)}
 pre.code .ln{display:block;padding:0 12px 0 0;white-space:pre}
 pre.code .ln i{display:inline-block;width:2.6em;text-align:right;margin-right:12px;color:#7d8fa8;font-style:normal}
 pre.code .chg{background:rgba(255,196,0,.22)}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gcard{display:block;margin:0}.gcard .gtop{display:flex;gap:8px;align-items:center;margin-bottom:4px}@media(max-width:560px){.cgrid{grid-template-columns:1fr}}
 .pager{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfdff}
 .pagerhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
 .strip{display:flex;gap:4px;flex-wrap:wrap}
@@ -70,25 +71,37 @@ footer.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18
 <body>
 <header><h1 id="title">Mock</h1><p id="sub"></p></header>
 <div class="wrap">
-<div id="exam">
-<div class="side">
 <section id="before" aria-labelledby="bh">
 <h2 id="bh">Before you begin</h2>
 <h3>Saving</h3>
 <p class="notice"><b>Don't clear site data, change browser or device, or use a private/incognito window during the exam.</b></p>
+<details id="beforedet" open>
+<summary>Show or hide the instructions</summary>
+<div class="cols">
+<div>
 <h3>Finishing</h3>
 <ul>
 <li>When you are ready to submit, use the Download answers button at the bottom and send the file as you were instructed.</li>
 <li>If the download does not work, use the Copy answers button next to it, then paste the copied text as you were instructed.</li>
 </ul>
+</div>
+<div>
 <h3>Using the exam</h3>
 <ul>
 <li>Questions appear one at a time. Use the question menu to move between them in any order.</li>
 <li>Answer choices appear one at a time: use Previous choice and Next choice to read all of them.</li>
 <li>All code is Java 17. Output questions use exactly what Java prints.</li>
+<li>Each code box shows about 15 lines at a time. Scroll inside the box to read the rest of the code.</li>
+<li>There is no timer. Plan for about 2.5 hours in total.</li>
 </ul>
+</div>
+</div>
+</details>
 <p id="mocknote" class="notice" hidden>This is a practice page with a few easy questions. Nothing is scored, and the file you download here cannot be graded.</p>
 </section>
+<div id="exam">
+<div class="side">
+
 <nav id="menu" aria-label="Question menu"><h2>Question menu</h2><div id="grid"></div><p id="count" role="status" aria-live="polite"></p></nav>
 </div>
 <div>
@@ -114,7 +127,11 @@ function isAnswered(q, a) {
   if (a == null) return false;
   if (q.type === 'single') return typeof a === 'string' && LETTERS.includes(a) && a.length === 1;
   if (q.type === 'multi' || q.type === 'mod') return Array.isArray(a) && a.length > 0;
-  if (q.type === 'boxes') return Array.isArray(a) && a.length === q.labels.length && a.every(x => normBox(x) !== '');
+  if (q.type === 'boxes') {
+    const nl = q.labels.length, n = nl + (q.conceptText ? 1 : 0) + (q.concept2 ? 1 : 0);
+    if (!(Array.isArray(a) && a.length === n && a.every(x => normBox(x) !== ''))) return false;
+    return a.slice(nl).every(x => x.length === 1 && LETTERS.includes(x));
+  }
   if (q.type === 'inv') return (a.changed === 'yes' || a.changed === 'no') && typeof a.repair === 'string' && a.repair.length === 1 && LETTERS.includes(a.repair);
   if (q.type === 'tool') return Array.isArray(a.required) && a.required[0] === true && a.required[1] === true && typeof a.choice === 'string' && a.choice.length === 1 && LETTERS.includes(a.choice);
   return false;
@@ -124,7 +141,7 @@ function missingText(q, a) {
   const need = [];
   if (q.type === 'inv') { if (a.changed !== 'yes' && a.changed !== 'no') need.push('the Yes/No answer above'); if (!a.repair) need.push('a repair choice'); }
   if (q.type === 'tool') { const r = a.required || []; if (!r[0]) need.push('Test 1'); if (!r[1]) need.push('Test 2'); if (!a.choice) need.push('a choice'); }
-  if (q.type === 'boxes') { const n = q.labels.filter((_, i) => normBox((a || [])[i]) === '').length; if (n) need.push(n + ' empty box' + (n > 1 ? 'es' : '')); }
+  if (q.type === 'boxes') { const n = q.labels.filter((_, i) => normBox((a || [])[i]) === '').length; if (n) need.push(n + ' empty box' + (n > 1 ? 'es' : '')); if (q.conceptText && !(a || [])[q.labels.length]) need.push('a choice for the concept question' + (q.concept2 ? ' 1' : '')); if (q.concept2 && !(a || [])[q.labels.length + 1]) need.push('a choice for concept question 2'); }
   return need;
 }
 
@@ -145,6 +162,23 @@ function missingText(q, a) {
   const stateKey = CONFIG.stateKey + '-' + seed;
   let S = { answers: {}, started: false, cur: 0 };
   try { const raw = store(stateKey); if (raw) { const p = JSON.parse(raw); if (p && typeof p.answers === 'object') S = Object.assign(S, p); } } catch (e) {}
+  (function sanitize() {
+    const A = S.answers = (S.answers && typeof S.answers === 'object' && !Array.isArray(S.answers)) ? S.answers : {};
+    if (typeof S.cur !== 'number' || !(S.cur >= 0 && S.cur < Q.length)) S.cur = 0;
+    const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
+    Q.forEach(q => {
+      const a = A[q.id]; if (a === undefined) return;
+      let ok = true;
+      if (q.type === 'single') ok = typeof a === 'string';
+      else if (q.type === 'multi' || q.type === 'mod') ok = Array.isArray(a);
+      else if (q.type === 'boxes') ok = Array.isArray(a);
+      else if (q.type === 'tool') {
+        ok = isObj(a);
+        if (ok) { if (!Array.isArray(a.required) || a.required.length !== 2) a.required = [false, false]; if (!isObj(a.runs)) a.runs = {}; }
+      } else ok = isObj(a);
+      if (!ok) delete A[q.id];
+    });
+  })();
   const pages = {};
   const saveS = () => store(stateKey, JSON.stringify(S));
   const total = Q.reduce((a, q) => a + q.pts, 0);
@@ -167,18 +201,25 @@ function missingText(q, a) {
     if (!c) return '';
     return '<div class="codewrap"><div class="codelabel">' + esc(c.label) + '</div><pre class="code" tabindex="0">' + c.lines.map((l, i) => '<span class="ln' + (changeLine === i + 1 ? ' chg' : '') + '">' + (c.numbered ? '<i>' + (i + 1) + '</i>' : '') + esc(l) + '\n</span>').join('') + '</pre></div>';
   }
+  function diagramBlock(d) {
+    if (!d) return '';
+    return '<div class="diagwrap"><div class="codelabel">' + esc(d.label) + '</div><div class="diag">' + d.svg + '</div></div>';
+  }
   function optBody(q, o) {
+    if (q.optfmt === 'svg' && String(o).indexOf('<svg') === 0) return '<span class="optsvg">' + o + '</span>';
     if (q.optfmt === 'code' || q.optfmt === 'output') return '<pre class="optpre">' + esc(o) + '</pre>';
     return '<span class="opttext">' + esc(o) + '</span>';
   }
-  function choicePager(q, a, multi, locked) {
+  function choicePager(q, a, multi, locked, slot) {
+    slot = slot || 1;
+    const opts = slot === 2 ? q.concept2.options : q.options, pkey = slot === 2 ? q.id + '#2' : q.id;
     if (locked) return '<p class="lock" role="status">The choices unlock after you run both required tests.</p>';
-    const p = pages[q.id] || 0, n = q.options.length;
+    const p = pages[pkey] || 0, n = opts.length;
     const sel = multi ? (a || []) : (a ? [a] : []);
     const L = LETTERS[p];
-    return '<div class="pager" data-q="' + q.id + '"><div class="pagerhead"><b>Choice ' + (p + 1) + ' of ' + n + '</b><span class="strip" aria-hidden="true">' + q.options.map((_, i) => '<span class="sq' + (i === p ? ' on' : '') + (sel.includes(LETTERS[i]) ? ' tick' : '') + '">' + LETTERS[i] + (sel.includes(LETTERS[i]) ? '\u2713' : '') + '</span>').join('') + '</span></div>' +
-      '<label class="row' + (sel.includes(L) ? ' checked' : '') + '"><input type="' + (multi ? 'checkbox' : 'radio') + '" name="c-' + q.id + '" value="' + L + '"' + (sel.includes(L) ? ' checked' : '') + '><span class="optmain"><b>' + L + '.</b> ' + optBody(q, q.options[p]) + '</span></label>' +
-      '<div class="pbtns"><button type="button" class="nav" data-act="pprev"' + (p === 0 ? ' disabled' : '') + '>Previous choice</button><button type="button" class="nav" data-act="pnext"' + (p === n - 1 ? ' disabled' : '') + '>Next choice</button></div></div>';
+    return '<div class="pager" data-q="' + q.id + '" data-slot="' + slot + '"><div class="pagerhead"><b>Choice ' + (p + 1) + ' of ' + n + '</b><span class="strip" aria-hidden="true">' + opts.map((_, i) => '<span class="sq' + (i === p ? ' on' : '') + (sel.includes(LETTERS[i]) ? ' tick' : '') + '">' + LETTERS[i] + (sel.includes(LETTERS[i]) ? '\u2713' : '') + '</span>').join('') + '</span></div>' +
+      '<label class="row' + (sel.includes(L) ? ' checked' : '') + '"><input type="' + (multi ? 'checkbox' : 'radio') + '" name="c-' + q.id + '-' + slot + '" value="' + L + '"' + (sel.includes(L) ? ' checked' : '') + '><span class="optmain"><b>' + L + '.</b> ' + optBody(q, opts[p]) + '</span></label>' +
+      '<div class="pbtns"><button type="button" class="nav" data-act="pprev" data-slot="' + slot + '"' + (p === 0 ? ' disabled' : '') + '>Previous choice</button><button type="button" class="nav" data-act="pnext" data-slot="' + slot + '"' + (p === n - 1 ? ' disabled' : '') + '>Next choice</button></div></div>';
   }
   function toolPanel(q, a) {
     const t = q.tool, r = (a && a.required) || [false, false], runs = (a && a.runs) || {};
@@ -189,11 +230,11 @@ function missingText(q, a) {
   }
   function questionHTML(q, i) {
     const a = S.answers[q.id];
-    let h = '<h2 id="qtitle" tabindex="-1">Question ' + (i + 1) + ' <small>(' + q.pts + (q.pts === 1 ? ' point' : ' points') + ')</small></h2><p class="problem"><b>Problem:</b> ' + esc(problemStatement(q)) + '</p>' + codeBlock(q.code, q.changeLine);
+    let h = '<h2 id="qtitle" tabindex="-1">Question ' + (i + 1) + ' <small>(' + q.pts + (q.pts === 1 ? ' point' : ' points') + ')</small></h2><p class="problem"><b>Problem:</b> ' + esc(problemStatement(q)) + '</p>' + diagramBlock(q.diagram) + codeBlock(q.code, q.changeLine);
     h += '<h3>Answer</h3>';
     if (q.type === 'single') h += choicePager(q, a, false);
     else if (q.type === 'multi' || q.type === 'mod') h += choicePager(q, a, true);
-    else if (q.type === 'boxes') h += '<div class="boxes">' + q.labels.map((l, k) => '<div class="boxgroup"><label for="b-' + k + '">' + esc(l) + '</label><input id="b-' + k + '" type="text" class="box" data-k="' + k + '" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc((a || [])[k] || '') + '"></div>').join('') + '</div>';
+    else if (q.type === 'boxes') h += '<div class="boxes">' + q.labels.map((l, k) => '<div class="boxgroup"><label for="b-' + k + '">' + esc(l) + '</label><input id="b-' + k + '" type="text" class="box" data-k="' + k + '" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc((a || [])[k] || '') + '"></div>').join('') + '</div>' + (q.conceptText ? '<h3>Concept question</h3><p class="problem">' + esc(q.conceptText) + '</p>' + choicePager(q, (a || [])[q.labels.length] || null, false, false, 1) : '') + (q.concept2 ? '<h3>Concept question 2</h3><p class="problem">' + esc(q.concept2.text) + '</p>' + choicePager(q, (a || [])[q.labels.length + 1] || null, false, false, 2) : '');
     else if (q.type === 'inv') {
       const ch = a && a.changed;
       h += '<fieldset class="yn"><legend>' + esc(q.yesno) + '</legend>' + ['yes', 'no'].map(v => '<label class="row' + (ch === v ? ' checked' : '') + '"><input type="radio" name="yn" value="' + v + '"' + (ch === v ? ' checked' : '') + '><span class="optmain"><b>' + (v === 'yes' ? 'Yes' : 'No') + '</b></span></label>').join('') + '</fieldset><h3>Repair</h3>' + choicePager(q, a && a.repair, false);
@@ -202,7 +243,7 @@ function missingText(q, a) {
       h += toolPanel(q, a) + '<h3>Choose the matching code</h3>' + choicePager(q, a && a.choice, false, !ok);
     }
     const m = isAnswered(q, a) ? [] : missingText(q, a);
-    if ((q.type === 'inv' || q.type === 'tool') && m.length) h += '<p class="need" id="need">Still needed to count as answered: ' + m.join(', ') + '.</p>';
+    if ((q.type === 'inv' || q.type === 'tool' || (q.type === 'boxes' && q.conceptText)) && m.length) h += '<p class="need" id="need">Still needed to count as answered: ' + m.join(', ') + '.</p>';
     else h += '<p class="need" id="need"></p>';
     return h;
   }
@@ -218,7 +259,7 @@ function missingText(q, a) {
     const q = Q[S.cur], a = S.answers[q.id], el = $('need');
     if (!el) return;
     const m = isAnswered(q, a) ? [] : missingText(q, a);
-    el.textContent = ((q.type === 'inv' || q.type === 'tool') && m.length) ? 'Still needed to count as answered: ' + m.join(', ') + '.' : '';
+    el.textContent = ((q.type === 'inv' || q.type === 'tool' || (q.type === 'boxes' && q.conceptText)) && m.length) ? 'Still needed to count as answered: ' + m.join(', ') + '.' : '';
   }
   function go(i, focus) { S.cur = Math.max(0, Math.min(Q.length - 1, i)); saveS(); render(focus !== false); }
 
@@ -226,8 +267,9 @@ function missingText(q, a) {
     const b = ev.target.closest('button'); if (!b) return;
     if (b.classList.contains('mb')) { go(+b.dataset.i); return; }
     const q = Q[S.cur];
-    if (b.dataset.act === 'pprev') { pages[q.id] = Math.max(0, (pages[q.id] || 0) - 1); render(false); }
-    else if (b.dataset.act === 'pnext') { pages[q.id] = Math.min(q.options.length - 1, (pages[q.id] || 0) + 1); render(false); }
+    const pk = b.dataset.slot === '2' ? q.id + '#2' : q.id, plen = (b.dataset.slot === '2' ? q.concept2.options : q.options).length;
+    if (b.dataset.act === 'pprev') { pages[pk] = Math.max(0, (pages[pk] || 0) - 1); render(false); }
+    else if (b.dataset.act === 'pnext') { pages[pk] = Math.min(plen - 1, (pages[pk] || 0) + 1); render(false); }
     else if (b.dataset.act === 'req') {
       const i = +b.dataset.i, a = S.answers[q.id] = S.answers[q.id] || { required: [false, false], runs: {} };
       const was = a.required[0] && a.required[1];
@@ -253,6 +295,7 @@ function missingText(q, a) {
       if (q.type === 'single') S.answers[q.id] = L;
       else if (q.type === 'multi' || q.type === 'mod') { const s = new Set(S.answers[q.id] || []); el.checked ? s.add(L) : s.delete(L); S.answers[q.id] = [...s].sort(); if (!S.answers[q.id].length) delete S.answers[q.id]; }
       else if (q.type === 'inv') { const a = S.answers[q.id] = S.answers[q.id] || {}; a.repair = L; }
+      else if (q.type === 'boxes') { const a = S.answers[q.id] = S.answers[q.id] || q.labels.map(() => '').concat(q.concept2 ? ['', ''] : ['']); a[q.labels.length + (el.closest('.pager').dataset.slot === '2' ? 1 : 0)] = L; }
       else if (q.type === 'tool') { const a = S.answers[q.id] = S.answers[q.id] || { required: [false, false], runs: {} }; a.choice = L; }
       saveS(); render(false); refocus();
     } else if (el.name === 'yn') { const a = S.answers[q.id] = S.answers[q.id] || {}; a.changed = el.value; saveS(); render(false); refocus(); }
@@ -260,7 +303,7 @@ function missingText(q, a) {
   document.addEventListener('input', ev => {
     const q = Q[S.cur], el = ev.target;
     if (el.classList.contains('box')) {
-      const a = S.answers[q.id] = S.answers[q.id] || q.labels.map(() => '');
+      const a = S.answers[q.id] = S.answers[q.id] || q.labels.map(() => '').concat(q.conceptText ? (q.concept2 ? ['', ''] : ['']) : []);
       a[+el.dataset.k] = el.value; saveS(); renderMenu();
     }
   });
