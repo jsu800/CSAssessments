@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Final Exam – Emergency Answer Recovery</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#192638;background:#f3f5f9}
+*{box-sizing:border-box}
+body{max-width:860px;margin:24px auto;padding:0 18px}
+h1{font-size:24px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 8px}
+.card{background:#fff;border:1px solid #d7dfe9;border-radius:12px;padding:20px 22px;margin:16px 0}
+.muted{color:#536279;font-size:14px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;background:#fff;border:1px solid #8999af;border-radius:7px;padding:10px 16px;min-height:44px;cursor:pointer}
+button.primary{background:#234fbb;color:#fff;border-color:#234fbb}
+button:focus-visible{outline:3px solid #f0a000;outline-offset:2px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:10px 0 0}
+dt{font-weight:600}dd{margin:0}
+.ok{color:#1b6b34}.warn{color:#8a4b00}.error{color:#9a291f}
+textarea{display:block;width:100%;min-height:180px;margin-top:10px;padding:10px;border:1px solid #8999af;border-radius:6px;font:13px ui-monospace,Menlo,Consolas,monospace}
+ol,ul{padding-left:22px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:999px;background:#e5f4ea;color:#1b6b34;margin-left:8px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Final Exam – Emergency Answer Recovery</h1>
+<p>Use this page only if you could not download or upload your answers file during the Final Quiz. It reads the answers your browser saved while you took the exam and lets you download or copy them. It does not open the exam, and it cannot change your answers or their times.</p>
+<p class="muted">Open this page from Canvas, in the same browser and on the same computer you used for the exam. Answers are not found if you use another browser or device, a private or incognito window, or if the browser's site data was cleared.</p>
+</div>
+
+<div id="results" aria-live="polite"></div>
+
+<div class="card">
+<h2>Then submit your file</h2>
+<ol>
+<li>Click <b>Download answers file</b>, or <b>Copy answers</b> if the download does not work.</li>
+<li>Open <b>Emergency Final Exam Submission</b> in Module 14.</li>
+<li>Upload the downloaded file, or paste the copied text into the text entry box, and submit.</li>
+</ol>
+<p class="muted">Do not edit the file or the copied text. Your instructor's grader checks it exactly as the exam saved it.</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var PREFIXES = ['python-final-short-v12:', 'python-final-short-v11:', 'python-final-short-v10:'];
+  var FORMATS = ['py-oop-universal-12', 'py-oop-universal-11', 'py-oop-universal-10'];
+  var VERSION_KEY = 'python-assessment-version';
+  var results = document.getElementById('results');
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function when(iso) {
+    if (!iso) return 'not recorded';
+    var d = new Date(iso);
+    if (isNaN(d)) return esc(iso);
+    return esc(d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'medium' })) + ' <span class="muted">(' + esc(iso) + ')</span>';
+  }
+  function stamp(iso) {
+    var d = new Date(iso || Date.now());
+    if (isNaN(d)) d = new Date();
+    return d.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+  }
+  function message(cls, html) { results.innerHTML = '<div class="card"><p class="' + cls + '">' + html + '</p></div>'; }
+
+  var store;
+  try { store = window.localStorage; store.length; } catch (e) { store = null; }
+  if (!store) {
+    message('error', '<b>This browser is blocking saved data for this page</b>, so your answers cannot be read here. Make sure you opened this page inside Canvas, in the same browser you used for the exam, and that it is not a private or incognito window. If it still does not work, contact your instructor right away.');
+    return;
+  }
+
+  var current = null;
+  try { current = store.getItem(VERSION_KEY); } catch (e) {}
+
+  // Read every saved exam record without changing anything in storage.
+  var bySeed = {};
+  for (var i = 0; i < store.length; i++) {
+    var key = store.key(i);
+    for (var p = 0; p < PREFIXES.length; p++) {
+      if (key && key.indexOf(PREFIXES[p]) === 0) {
+        var raw = store.getItem(key), data = null;
+        try { data = JSON.parse(raw); } catch (e) {}
+        var seed = key.slice(PREFIXES[p].length);
+        if (!data || typeof data !== 'object' || FORMATS.indexOf(data.format) < 0 || data.seed !== seed) continue;
+        // Prefer the newest exam format for each version.
+        if (!bySeed[seed] || bySeed[seed].rank > p) bySeed[seed] = { rank: p, key: key, raw: raw, data: data };
+      }
+    }
+  }
+  var seeds = Object.keys(bySeed).sort(function (a, b) { return (b === current) - (a === current) || a.localeCompare(b); });
+
+  if (!seeds.length) {
+    message('warn', '<b>No saved exam answers were found in this browser.</b> Check that you are in the same browser and on the same computer you used for the Final Quiz, and that you opened this page from Canvas. If you still see this message, contact your instructor right away and describe what happened.');
+    return;
+  }
+
+  results.innerHTML = '';
+  seeds.forEach(function (seed, n) {
+    var rec = bySeed[seed], d = rec.data;
+    // The file is the exact record the exam saved, pretty-printed the same way as the exam's own download.
+    var text = JSON.stringify(d, null, 2);
+    var answered = d.answers && typeof d.answers === 'object' ? Object.keys(d.answers).length : 0;
+    var total = d.questionNumbers && typeof d.questionNumbers === 'object' ? Object.keys(d.questionNumbers).length : null;
+    var fileName = 'python-assessment-' + String(seed).replace(/[^\w.-]/g, '_') + '-' + stamp(d.savedAt) + '.json';
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML =
+      '<h2>Saved exam answers' + (seed === current ? '<span class="tag">your exam in this browser</span>' : '') + '</h2>' +
+      '<dl>' +
+      '<dt>Exam version</dt><dd>' + esc(seed) + '</dd>' +
+      '<dt>Questions with an answer</dt><dd>' + answered + (total ? ' of ' + total : '') + '</dd>' +
+      '<dt>Exam started</dt><dd>' + when(d.startedAt) + '</dd>' +
+      '<dt>Last saved by the exam</dt><dd>' + when(d.savedAt) + '</dd>' +
+      '</dl>' +
+      '<div class="row"><button type="button" class="primary" data-act="dl">Download answers file</button><button type="button" data-act="copy">Copy answers</button></div>' +
+      '<p class="muted" data-role="status" role="status"></p>' +
+      '<textarea readonly hidden aria-label="Answers text for exam version ' + esc(seed) + '"></textarea>';
+    var status = card.querySelector('[data-role=status]'), box = card.querySelector('textarea');
+    card.querySelector('[data-act=dl]').onclick = function () {
+      try {
+        var url = URL.createObjectURL(new Blob([text], { type: 'application/json' })), a = document.createElement('a');
+        a.href = url; a.download = fileName; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+        status.className = 'ok'; status.textContent = 'Downloaded ' + fileName + '. Upload this file in Emergency Final Exam Submission. If no file appeared, use Copy answers instead.';
+      } catch (e) {
+        status.className = 'error'; status.textContent = 'The download did not work. Use Copy answers instead.';
+      }
+    };
+    card.querySelector('[data-act=copy]').onclick = function () {
+      function shown() {
+        box.hidden = false; box.value = text; box.focus(); box.select();
+      }
+      function fallback() {
+        shown(); var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        status.className = ok ? 'ok' : 'warn';
+        status.textContent = ok ? 'Answers copied (' + text.length + ' characters). Paste them into the text entry box in Emergency Final Exam Submission.'
+                                : 'Copying did not work automatically. The answers are in the box below: select all of it, copy it, and paste it into Emergency Final Exam Submission.';
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            box.hidden = true;
+            status.className = 'ok'; status.textContent = 'Answers copied (' + text.length + ' characters). Paste them into the text entry box in Emergency Final Exam Submission.';
+          }, fallback);
+        } else fallback();
+      } catch (e) { fallback(); }
+    };
+    results.appendChild(card);
+  });
+  if (seeds.length > 1) {
+    var note = document.createElement('p');
+    note.className = 'muted';
+    note.textContent = 'More than one saved exam was found in this browser. Submit the one marked "your exam in this browser" unless your instructor tells you otherwise.';
+    results.insertBefore(note, results.firstChild);
+  }
+})();
+</script>
+</body>
+</html>
