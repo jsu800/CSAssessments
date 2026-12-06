@@ -24,14 +24,13 @@ textarea{display:block;width:100%;min-height:150px;margin-top:10px;padding:8px;b
 <script>
 (function () {
   'use strict';
-  // Final exam records only: versions v001-v100. The mock ("mock") uses the same storage keys and is skipped.
+  // Final exam records only: versions v001-v100.
   var FINAL_SEED = /^v(0\d\d|100)$/;
   var PREFIXES = ['python-final-short-v12:', 'python-final-short-v11:', 'python-final-short-v10:'];
   var FORMATS = ['py-oop-universal-12', 'py-oop-universal-11', 'py-oop-universal-10'];
   var out = document.getElementById('out');
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  function local(iso) { var d = new Date(iso); return iso && !isNaN(d) ? d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : 'not recorded'; }
   function stamp(iso) { var d = new Date(iso); if (!iso || isNaN(d)) d = new Date(); return d.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z'); }
   function say(cls, text) { out.innerHTML = '<p class="' + cls + '">' + text + '</p>'; }
 
@@ -57,18 +56,15 @@ textarea{display:block;width:100%;min-height:150px;margin-top:10px;padding:8px;b
       });
   }
 
-  function show(d) {
+  function show(d, label) {
     // The exact record the exam saved, formatted like the exam's own download.
     var text = JSON.stringify(d, null, 2);
     var name = 'python-assessment-' + String(d.seed).replace(/[^\w.-]/g, '_') + '-' + stamp(d.savedAt) + '.json';
-    var answered = d.answers && typeof d.answers === 'object' ? Object.keys(d.answers).length : 0;
-    var total = d.questionNumbers && typeof d.questionNumbers === 'object' ? Object.keys(d.questionNumbers).length : 0;
     var box = document.createElement('div');
     box.className = 'rec';
-    box.innerHTML = '<b>Exam version ' + esc(d.seed) + '</b> · ' + answered + (total ? ' of ' + total : '') + ' questions answered' +
-      '<div class="muted">Started ' + esc(local(d.startedAt)) + ' · last saved ' + esc(local(d.savedAt)) + '</div>' +
+    box.innerHTML = (label ? '<b>' + esc(label) + '</b>' : '') +
       '<div class="row"><button type="button" class="primary" data-act="dl">Download answers file</button><button type="button" data-act="copy">Copy answers</button></div>' +
-      '<p class="muted" role="status"></p><textarea readonly hidden aria-label="Answers text, version ' + esc(d.seed) + '"></textarea>';
+      '<p class="muted" role="status"></p><textarea readonly hidden aria-label="Answers text"></textarea>';
     var status = box.querySelector('[role=status]'), area = box.querySelector('textarea');
     box.querySelector('[data-act=dl]').onclick = function () {
       try {
@@ -102,7 +98,7 @@ textarea{display:block;width:100%;min-height:150px;margin-top:10px;padding:8px;b
     out.innerHTML = recs.length > 1
       ? '<p class="warn">More than one final exam version was found in this browser. Download every one and upload all the files; your instructor will grade the version you actually took.</p>'
       : '';
-    recs.forEach(show);
+    recs.forEach(function (d, i) { show(d, recs.length > 1 ? 'Saved answers ' + (i + 1) + ' of ' + recs.length : ''); });
   };
 })();
 </script>
