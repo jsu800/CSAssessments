@@ -31,7 +31,6 @@ textarea{display:block;width:100%;min-height:150px;margin-top:10px;padding:8px;b
   var out = document.getElementById('out');
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  function stamp(iso) { var d = new Date(iso); if (!iso || isNaN(d)) d = new Date(); return d.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z'); }
   function say(cls, text) { out.innerHTML = '<p class="' + cls + '">' + text + '</p>'; }
 
   // Reads saved exam records; never writes to storage.
@@ -57,22 +56,13 @@ textarea{display:block;width:100%;min-height:150px;margin-top:10px;padding:8px;b
   }
 
   function show(d) {
-    // The exact record the exam saved, formatted like the exam's own download.
+    // The exact record the exam saved, formatted like the exam's own answers file.
     var text = JSON.stringify(d, null, 2);
-    var name = 'python-assessment-' + String(d.seed).replace(/[^\w.-]/g, '_') + '-' + stamp(d.savedAt) + '.json';
     var box = document.createElement('div');
     box.className = 'rec';
-    box.innerHTML = '<div class="row"><button type="button" class="primary" data-act="dl">Download answers file</button><button type="button" data-act="copy">Copy answers</button></div>' +
+    box.innerHTML = '<div class="row"><button type="button" class="primary" data-act="copy">Copy answers</button></div>' +
       '<p class="muted" role="status"></p><textarea readonly hidden aria-label="Answers text"></textarea>';
     var status = box.querySelector('[role=status]'), area = box.querySelector('textarea');
-    box.querySelector('[data-act=dl]').onclick = function () {
-      try {
-        var url = URL.createObjectURL(new Blob([text], { type: 'application/json' })), a = document.createElement('a');
-        a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-        status.className = 'ok'; status.textContent = 'Downloaded ' + name + '. Upload it below. If no file appeared, use Copy answers.';
-      } catch (e) { status.className = 'error'; status.textContent = 'The download did not work. Use Copy answers.'; }
-    };
     box.querySelector('[data-act=copy]').onclick = function () {
       function done() { area.hidden = true; status.className = 'ok'; status.textContent = 'Copied. Paste it into the text entry box below without changing it.'; }
       function manual() {
