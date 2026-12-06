@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recover final exam answers</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#192638;background:#fff}
+*{box-sizing:border-box}
+body{margin:0;padding:12px}
+button{font:inherit;background:#fff;border:1px solid #8999af;border-radius:7px;padding:10px 16px;min-height:44px;cursor:pointer}
+button.primary{background:#234fbb;color:#fff;border-color:#234fbb}
+button:focus-visible{outline:3px solid #f0a000;outline-offset:2px}
+.rec{border:1px solid #d7dfe9;border-radius:10px;padding:14px 16px;margin:12px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.muted{color:#536279;font-size:14px}
+.ok{color:#1b6b34}.warn{color:#8a4b00}.error{color:#9a291f}
+textarea{display:block;width:100%;min-height:150px;margin-top:10px;padding:8px;border:1px solid #8999af;border-radius:6px;font:13px ui-monospace,Menlo,Consolas,monospace}
+</style>
+</head>
+<body>
+<button type="button" class="primary" id="recover">Recover my final exam answers</button>
+<div id="out" aria-live="polite"></div>
+<script>
+(function () {
+  'use strict';
+  // Final exam only (the mock saves under different keys). Same settings as the exam page.
+  var EXAM = {"title": "C++ Assessment", "versionKey": "cpp-assessment-version", "stateKey": "cpp-assessment-state", "format": "cpp-oop-1", "toolIds": ["q19", "q20", "q21", "q22", "q23"]};
+  var VERSION = /^v(0\d\d|100)$/;
+  var out = document.getElementById('out');
+
+  function say(cls, text) { out.innerHTML = '<p class="' + cls + '">' + text + '</p>'; }
+  function qnum(id) { var m = /^q(\d+)$/.exec(id); return m ? +m[1] : 1e9; }
+
+  // Rebuild the answers text exactly as the exam's own Copy answers button does.
+  function answersText(seed, state) {
+    var answers = {};
+    Object.keys(state.answers).sort(function (a, b) { return qnum(a) - qnum(b); }).forEach(function (id) {
+      var a = state.answers[id];
+      if (a == null) return;
+      if (EXAM.toolIds.indexOf(id) >= 0) {
+        if (!a || typeof a !== 'object') return;
+        answers[id] = { choice: a.choice || null, required: [!!(a.required && a.required[0]), !!(a.required && a.required[1])] };
+      } else answers[id] = a;
+    });
+    var data = { format: EXAM.format, assessment: EXAM.title, seed: seed, exportedAt: new Date().toISOString(), answers: answers };
+    return JSON.stringify(data, null, 1);
+  }
+
+  // Reads saved exam progress; never writes to storage.
+  function findBest() {
+    var store = window.localStorage, prefix = EXAM.stateKey + '-', best = null;
+    for (var i = 0; i < store.length; i++) {
+      var key = store.key(i);
+      if (!key || key.indexOf(prefix) !== 0) continue;
+      var seed = key.slice(prefix.length);
+      if (!VERSION.test(seed)) continue;
+      var state = null;
+      try { state = JSON.parse(store.getItem(key)); } catch (e) { continue; }
+      if (!state || typeof state.answers !== 'object' || !state.answers || Array.isArray(state.answers)) continue;
+      var n = Object.keys(state.answers).length;
+      // One final attempt: take the saved version with the most answers; prefer the version the exam last used if tied.
+      var current = false; try { current = store.getItem(EXAM.versionKey) === seed; } catch (e) {}
+      if (!best || n > best.n || (n === best.n && current)) best = { seed: seed, state: state, n: n };
+    }
+    return best;
+  }
+
+  function show(rec) {
+    var box = document.createElement('div');
+    box.className = 'rec';
+    box.innerHTML = '<div class="row"><button type="button" class="primary" data-act="copy">Copy answers</button></div>' +
+      '<p class="muted" role="status"></p><textarea readonly hidden aria-label="Answers text"></textarea>';
+    var status = box.querySelector('[role=status]'), area = box.querySelector('textarea');
+    box.querySelector('[data-act=copy]').onclick = function () {
+      var text = answersText(rec.seed, rec.state);
+      function done() { area.hidden = true; status.className = 'ok'; status.textContent = 'Copied. Paste it into the text entry box below without changing it.'; }
+      function manual() {
+        area.hidden = false; area.value = text; area.focus(); area.select();
+        var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+        if (ok) { status.className = 'ok'; status.textContent = 'Copied. Paste it into the text entry box below without changing it.'; }
+        else { status.className = 'warn'; status.textContent = 'Copy the text in the box (select all, then copy) and paste it into the text entry box below.'; }
+      }
+      try { navigator.clipboard.writeText(text).then(done, manual); } catch (e) { manual(); }
+    };
+    out.innerHTML = '';
+    out.appendChild(box);
+  }
+
+  document.getElementById('recover').onclick = function () {
+    var rec;
+    try { rec = findBest(); }
+    catch (e) { say('error', 'This browser is blocking saved data, so your answers cannot be read here. Use the browser you took the exam in (not a private window), or contact your instructor.'); return; }
+    if (!rec) {
+      say('warn', 'No saved final exam answers were found in this browser. Open this assignment in the same browser and on the same computer you used for the final, not in a private window. If you still see this, contact your instructor right away.');
+      return;
+    }
+    show(rec);
+  };
+})();
+</script>
+</body>
+</html>
